@@ -196,6 +196,14 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
  .th-main::after{font-size:62vh;right:6%}
  .lk{font-size:20px}
 }
+.pf{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.pf>div{border-radius:20px;padding:14px 16px;font-size:15px;line-height:1.4;font-weight:500}
+.pf small,.tri small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.pf .pn{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#d1d1d6}.pf .pn small{color:#8e8e93}
+.pf .sl{background:rgba(240,88,42,.14);border:1px solid rgba(240,88,42,.5)}.pf .sl small{color:#FF9A6B}
+.tri{display:grid;gap:10px;margin-top:20px}.tri>div{border-radius:20px;padding:14px 16px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:500;line-height:1.35;color:#d1d1d6}
+.tri small{color:#8e8e93}.tri b{display:block;margin-top:6px;color:#fff;font-size:17px}
+@media(min-width:900px){.pf{grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.pf>div{font-size:18px;padding:20px 24px;border-radius:26px}.pf small,.tri small{font-size:13px}.tri{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.tri>div{font-size:18px;padding:22px 24px;border-radius:26px}.tri b{font-size:22px;margin-top:10px}}
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head><body>
 <div id="hero">
@@ -276,14 +284,10 @@ casc:{d:9,g:['#FFB347','#F0582A'],tag:'flow',h:()=>`
  <p class="sub a" style="--i:3;font-size:16px">Если канал не подтвердил доставку, система пробует следующий. Клиника платит только за тех, до кого не дотянулись бесплатные каналы.</p>
  <div class="card a" style="--i:4;margin-top:14px"><b class="gradA" style="font-size:30px;font-weight:900;letter-spacing:-.04em">+500 тыс. ₽ в месяц</b><div style="font-size:14px;color:var(--mut);font-weight:500;line-height:1.35;margin-top:4px">дают напоминания: доходимость растёт с 85% до 95% при 1 000 записей и чеке 5 000 ₽</div></div>
  <p class="src a" style="--i:5">Модельный расчёт. Вебинар Заботы 16.12.2026.</p>`},
-ui:{d:9,g:['#7A5CFF','#F0582A'],tag:'mock',h:()=>`
- <div class="eb a" style="--i:0">Кабинет Заботы 2.0</div>
- <div class="h2 a" style="--i:1">Главная и <span class="gradA">«На сегодня»</span></div>
- <div class="mk a" style="--i:2"><h4><span>Путь пациента</span><span>демо</span></h4>
-  <div class="row2"><span>Доставлено</span><div class="tt"><b data-w="96"></b></div><span>96%</span></div>
-  <div class="row2"><span>Прочитано</span><div class="tt"><b data-w="62"></b></div><span>62%</span></div>
-  <div class="row2"><span>Ответили</span><div class="tt"><b data-w="25"></b></div><span>25%</span></div>
-  <div class="row2"><span>Пришли</span><div class="tt"><b data-w="25"></b></div><span>25%</span></div></div>
+ui:{d:0,g:['#7A5CFF','#F0582A'],tag:'mock',h:()=>`
+ <div class="eb a" style="--i:0">Новое · Кабинет и «На сегодня»</div>
+ <div class="h2 a" style="--i:1">Список дел на смену <span class="gradA">вместо хаоса</span></div>
+ <div class="pf a" style="--i:2"><div class="pn"><small>Боль</small>Задачи администратора разбросаны по мессенджерам и таблицам: кто просит перезвонить, кто не подтвердил запись, у кого отключился канал.</div><div class="sl"><small>Решение</small>«На сегодня» собирает всё в один список: подтверждения, отмены и переносы, низкие оценки NPS, проблемы с каналами.</div></div>
  <div class="mk a" style="--i:3"><h4><span>На сегодня</span><span>демо</span></h4>
   <div class="task">Подтверждения записей<i>12</i></div><div class="task">Отмены и переносы<i>3</i></div><div class="task">Низкие оценки NPS<i>2</i></div><div class="task">Проблемы с каналами<i>1</i></div></div>
  <p class="src a" style="--i:4">Демонстрационный кабинет, данные условные. <a href="https://zabota.tech/cloud-new${UTM}" target="_blank">Что нового в платформе</a></p>`},
@@ -298,13 +302,12 @@ scen:{d:0,g:['#E94B8A','#F0582A'],h:()=>`
   <div class="fc"><div><span>Гигиена через 6 и 12 месяцев</span><div class="more">Приглашения уходят автоматически, клиника получает довесок в месяц.</div></div><b>+30–150 тыс.</b></div>
  </div>
  <p class="src a" style="--i:4">Результаты клиник-партнёров Заботы 2.0 за всё время работы сценария, вебинар 16.12.2026.</p>`},
-ai:{d:9,g:['#7A5CFF','#F0582A'],tag:'chat',h:()=>`
- <div class="eb a" style="--i:0">ИИ-агент</div>
- <div class="h2 a" style="--i:1">Кабинет, которым <span class="gradA">управляют голосом</span></div>
+ai:{d:0,g:['#7A5CFF','#F0582A'],tag:'chat',scroll:1,h:()=>`
+ <div class="eb a" style="--i:0">Новое · ИИ-агент</div>
+ <div class="h2 a" style="--i:1">Акция за минуты <span class="gradA">вместо дней</span></div>
+ <div class="pf a" style="--i:2"><div class="pn"><small>Боль</small>Новогоднюю акцию собирают долго: выгрузить сегмент, написать тексты, выбрать каналы.</div><div class="sl"><small>Решение</small>Агент делает это по голосовой задаче: считает пациентов, пишет тексты, подбирает каналы. Запускает акцию только человек.</div></div>
  <div class="chat" id="chat">
   <div class="bub u">🎙 Акция на профгигиену для тех, кто не был больше полугода</div>
-  <div class="bub b">Собираю сегмент и считаю пациентов…</div>
-  <div class="bub b">Пишу тексты и подбираю каналы…</div>
   <div class="bub b ok">✅ Черновик готов. Запускает акцию только человек.</div>
  </div>
  <div class="steps a" style="--i:3"><div class="step"><b class="gradA">71</b><small>пациент и 1 млн ₽ с одной новогодней акции</small></div><div class="step"><b>3,46 млн</b><small>80 пациентов за два месяца с сезонной</small></div></div>
@@ -346,11 +349,11 @@ loyal:{d:0,g:['#FFB347','#E94B8A'],h:()=>`
   <div class="fc"><div><span>Семейные привилегии</span><div class="more">Рекомендация семье и друзьям приносит бонус обоим.</div></div><b>👨‍👩‍👧</b></div>
   <div class="fc"><div><span>Статусы для постоянных пациентов</span><div class="more">Приоритетная запись и персональные приглашения для тех, кто приходит регулярно.</div></div><b>⭐</b></div>
  </div>`},
-funnel:{d:9,g:['#F0582A','#7A5CFF'],tag:'flow',h:()=>`
- <div class="eb a" style="--i:0">Многошаговые воронки</div>
- <div class="h2 a" style="--i:1">От удаления зуба <span class="gradA">до имплантации</span></div>
- <div class="flow a" style="--i:2" id="flow"><span>Сразу: опрос и памятка</span><em>→</em><span>7 дней: приглашение к имплантологу</span><em>→</em><span>14 дней: мифы об имплантации</span><em>→</em><span>30 дней: последствия отсутствия зубов</span></div>
- <p class="sub a" style="--i:3;font-size:16px">Рассылка шлёт одно сообщение всем, воронка следит за каждым пациентом. Ответил: второе не уйдёт. Не ответил: продолжение или задача администратору на прозвон. Записался: цель достигнута.</p>
+funnel:{d:0,g:['#F0582A','#7A5CFF'],tag:'flow',h:()=>`
+ <div class="eb a" style="--i:0">Новое · Многошаговые воронки</div>
+ <div class="h2 a" style="--i:1">Рассылка следит <span class="gradA">за каждым пациентом</span></div>
+ <div class="pf a" style="--i:2"><div class="pn"><small>Боль</small>Обычная рассылка шлёт одно сообщение всем. Ответившему приходит лишнее, а не ответивший теряется: после удаления зуба пациент не доходит до имплантации.</div><div class="sl"><small>Решение</small>Воронка ведёт каждого: ответил, второе не уйдёт. Не ответил, продолжение или задача администратору на прозвон. Записался, цель достигнута.</div></div>
+ <div class="flow a" style="--i:3" id="flow"><span>Сразу: опрос и памятка</span><em>→</em><span>7 дней: приглашение к имплантологу</span><em>→</em><span>14 дней: мифы об имплантации</span><em>→</em><span>30 дней: последствия отсутствия зубов</span></div>
  <p class="src a" style="--i:4">Без скидок, через информирование. Пример из практики сети, вебинар 16.12.2026.</p>`},
 safe:{d:9,g:['#FFB347','#F0582A'],h:()=>`
  <div class="eb a" style="--i:0">Бережная отправка</div>
@@ -412,10 +415,13 @@ t5:{d:9,g:['#E94B8A','#7A5CFF'],h:()=>`
 recap:{d:0,g:['#7A5CFF','#E94B8A'],tag:'recap',scroll:1,h:()=>`<div id="recap"></div>`},
 m1:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
  <div class="eb a" style="--i:0">Обновление Заботы</div>
- <div class="h2 tq a" style="--i:1">Забота 2.0 стала <span class="gradA">рабочим кабинетом</span> для маркетолога и администратора</div>
- <div class="pills a" style="--i:2"><span>Новый кабинет и «На сегодня»</span><span>ИИ-агент</span><span>ИИ-куратор</span><span>Многошаговые воронки</span><span>Бережная отправка</span></div>
- <p class="sub a" style="--i:3;font-size:16px">Дальше три слайда: кабинет, ИИ и воронки.</p>
- <p class="src a" style="--i:4">Облачная версия 2.0, вебинар Заботы 16.12.2026.</p>`},
+ <div class="h2 tq a" style="--i:1">Три новые функции. <span class="gradA">Три боли клиники.</span></div>
+ <div class="tri a" style="--i:2">
+  <div><small>Боль</small>Администратор не знает, кому позвонить в первую очередь<b>→ Кабинет «На сегодня»</b></div>
+  <div><small>Боль</small>Акцию собирают днями: сегмент, тексты, каналы<b>→ ИИ-агент</b></div>
+  <div><small>Боль</small>Рассылка шлёт одно сообщение всем, а пациенты теряются<b>→ Многошаговые воронки</b></div>
+ </div>
+ <p class="src a" style="--i:3">Ещё в обновлении: ИИ-куратор отвечает пациентам в каналах клиники и передаёт заявки администратору. Облачная версия 2.0, вебинар Заботы 16.12.2026.</p>`},
 m3:{d:0,g:['#FFB347','#F0582A'],h:()=>`
  <div class="eb a" style="--i:0">Блокировки мессенджеров</div>
  <div class="h2 tq a" style="--i:1">WhatsApp заблокирован, MAX ограничивает. <span class="gradA">Одного канала мало.</span></div>
