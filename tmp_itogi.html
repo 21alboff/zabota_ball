@@ -206,6 +206,13 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .tri{display:grid;gap:10px;margin-top:20px}.tri>div{border-radius:20px;padding:14px 16px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:500;line-height:1.35;color:#d1d1d6}
 .tri small{color:#8e8e93}.tri b{display:block;margin-top:6px;color:#fff;font-size:17px}
 @media(min-width:900px){.pf{grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.pf>div{font-size:18px;padding:20px 24px;border-radius:26px}.pf small,.tri small{font-size:13px}.tri{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.tri>div{font-size:18px;padding:22px 24px;border-radius:26px}.tri b{font-size:22px;margin-top:10px}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tabs button{flex:1;min-width:150px;padding:12px 14px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}.tabs button.sel{background:var(--acc);border-color:var(--acc)}
+.shot{display:block;margin-top:22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+.shot img{display:block;width:100%;height:auto;max-height:50vh;object-fit:cover;object-position:left top}
+.cap{font-size:16px;color:#d1d1d6;font-weight:500;margin-top:16px;line-height:1.4;max-width:760px}
+.bigfact.sm{font-size:clamp(56px,16vw,110px)}
+.bigfact{font-size:clamp(100px,32vw,170px);font-weight:900;letter-spacing:-.05em;line-height:1;margin-top:22px}
+@media(min-width:900px){.bigfact.sm{font-size:clamp(100px,11vw,190px)}.tq{font-size:clamp(40px,4.3vw,68px)}.cap{font-size:clamp(20px,1.7vw,26px);margin-top:22px}.bigfact{font-size:clamp(150px,17vw,280px)}.shot{margin-top:28px}.shot img{max-height:54vh}}
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head><body>
 <div id="hero">
@@ -227,27 +234,13 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
   <div style="font-size:56px" class="tw">🎄</div>
   <div class="eb" style="margin-top:14px">Журнал Заботы · интерактив</div>
   <div class="h1 grad">Итоги<br>2026</div>
-  <p class="sub">Цифры года, налоги 2027 и план на следующий год. Как вас зовут?</p>
+  <p class="sub">Как вас зовут? Имя можно пропустить.</p>
   <input class="in" id="nm" placeholder="Ваше имя" maxlength="30" autocomplete="given-name">
-  <button class="btn" id="n1" style="margin-top:16px">Продолжить</button>
+  <label class="snd-t"><input type="checkbox" id="sndT" checked> Включить новогоднюю музыку 🔔</label>
+  <button class="btn" id="n1" style="margin-top:16px">Начать</button>
   <button class="skip" id="n0">Пропустить</button>
  </div>
- <div class="st">
-  <div class="eb">Один вопрос</div>
-  <div class="h2">Вы знакомы с Заботой?</div>
-  <button class="big2" data-role="nb">Только знакомлюсь<small>Покажем, что умеет Забота 2.0</small></button>
-  <button class="big2" data-role="cl">Уже работаем с Заботой<small>Про деньги, базу и новые возможности</small></button>
  </div>
- <div class="st">
-  <div class="eb">Бонусные слайды</div>
-  <div class="h2">Пять главных мыслей года вы увидите в любом случае. Что добавить сверху?</div>
-  <div class="chips" id="chips"></div>
-  <label class="snd-t"><input type="checkbox" id="sndT" checked> Включить новогоднюю музыку 🔔</label>
-  <button class="btn" id="go" style="margin-top:22px">Начать</button>
-  <button class="skip" id="back2">Назад</button>
- </div>
-</div>
-</div>
 <script>
 const PW=(()=>{try{return parent!==window&&parent.location.href?parent:window}catch(e){return window}})();
 const UTM='?utm_source=email_bot_social&utm_medium=itogi2026&utm_campaign=itogi_2026';
@@ -260,216 +253,132 @@ const IN={
  nb:[['mis','Интеграция с МИС'],['rfm','RFM: кому писать первым'],['loyal','Система лояльности']],
  cl:[['rfm','RFM: кому писать первым'],['loyal','Система лояльности'],['mis','Интеграция с МИС']]};
 const S={
-intro:{d:7,g:['#F0582A','#E94B8A'],h:()=>`
- <div class="eb a" style="--i:0">${P.name?esc(P.name)+', ':''}2026 · итоги года</div>
- <div class="h1 a" style="--i:1"><span class="grad">Год,</span><br><span class="gradA">который</span><br><span class="grad">научил считать</span></div>
- <p class="sub a" style="--i:3">${P.role==='nb'?'Покажем, что умеет Забота 2.0, и разберём пять главных мыслей года.':'Пять главных мыслей года и то, что стоит сделать с базой пациентов в 2027.'} Тапайте вправо.</p>`},
-nums:{d:8,g:['#F0582A','#FFB347'],h:()=>`
- <div class="eb a" style="--i:0">Забота 2.0 в 2026</div>
- <div class="big gradA a" style="--i:1"><span data-n="3000" data-s="+">0</span></div>
- <div class="h2 a" style="--i:2">клиник по всей России работают с Заботой</div>
- <div class="big grad a" style="--i:3;margin-top:26px;font-size:clamp(54px,17vw,98px)"><span data-n="17.35" data-d="2">0</span> <span style="font-size:.4em">млн</span></div>
- <div class="h2 a" style="--i:4">сообщений пациентам мы разобрали в исследовании за январь–сентябрь</div>
- <div class="card a" style="--i:5;margin-top:18px;display:flex;gap:14px;align-items:center"><b class="gradA" style="font-size:34px;font-weight:900;letter-spacing:-.04em;white-space:nowrap">8,3 млрд ₽</b><span style="font-size:14px;color:var(--mut);font-weight:500;line-height:1.3">заработали клиники с Заботой, январь 2025 – апрель 2026</span></div>
- <p class="src a" style="--i:6">1 000 клиник, данные каскадного сервера. <a href="${GJ}kaskadnye-otpravki${UTM}" target="_blank">Читать исследование</a></p>`},
-// ---------- новичкам
-platform:{d:9,g:['#F0582A','#E94B8A'],tag:'flow',h:()=>`
- <div class="eb a" style="--i:0">Знакомство</div>
- <div class="h2 a" style="--i:1">Забота 2.0 ведёт пациента <span class="gradA">до визита и обратно</span></div>
- <div class="flow a" style="--i:2" id="flow"><span>Запись</span><em>→</em><span>Напоминание</span><em>→</em><span>Подтверждение</span><em>→</em><span>Визит</span><em>→</em><span>Отзыв и NPS</span><em>→</em><span>Возврат</span></div>
- <p class="sub a" style="--i:3;font-size:16px">Сообщения уходят по каскаду каналов, а кабинет показывает путь каждого пациента. Работает с 35+ МИС, подключаем под ключ.</p>
- <div class="steps a" style="--i:4"><div class="step"><b class="gradA">35+</b><small>интеграций с МИС</small></div><div class="step"><b>6</b><small>каналов отправки</small></div></div>`},
-casc:{d:9,g:['#FFB347','#F0582A'],tag:'flow',h:()=>`
- <div class="eb a" style="--i:0">Каскады и напоминания</div>
- <div class="h2 a" style="--i:1">Сначала бесплатное, <span class="gradA">потом дешёвое</span></div>
- <div class="flow a" style="--i:2" id="flow"><span>Telegram-бот</span><em>→</em><span>MAX</span><em>→</em><span>WhatsApp</span><em>→</em><span>SMS</span></div>
- <p class="sub a" style="--i:3;font-size:16px">Если канал не подтвердил доставку, система пробует следующий. Клиника платит только за тех, до кого не дотянулись бесплатные каналы.</p>
- <div class="card a" style="--i:4;margin-top:14px"><b class="gradA" style="font-size:30px;font-weight:900;letter-spacing:-.04em">+500 тыс. ₽ в месяц</b><div style="font-size:14px;color:var(--mut);font-weight:500;line-height:1.35;margin-top:4px">дают напоминания: доходимость растёт с 85% до 95% при 1 000 записей и чеке 5 000 ₽</div></div>
- <p class="src a" style="--i:5">Модельный расчёт. Вебинар Заботы 16.12.2026.</p>`},
+intro:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
+ <div class="eb a" style="--i:0">${P.name?esc(P.name)+', ':''}итоги 2026</div>
+ <div class="h2 tq a" style="--i:1">В этом году у многих произошли перемены. <span class="gradA">Забота — не исключение</span></div>
+ <p class="cap a" style="--i:3">Что изменилось в Заботе, на рынке и в законах. Листайте вправо.</p>`},
 ui:{d:0,g:['#7A5CFF','#F0582A'],tag:'mock',h:()=>`
- <div class="eb a" style="--i:0">Новое · Кабинет и «На сегодня»</div>
- <div class="h2 a" style="--i:1">Список дел на смену <span class="gradA">вместо хаоса</span></div>
- <div class="pf a" style="--i:2"><div class="pn"><small>Боль</small>Задачи администратора разбросаны по мессенджерам и таблицам: кто просит перезвонить, кто не подтвердил запись, у кого отключился канал.</div><div class="sl"><small>Решение</small>«На сегодня» собирает всё в один список: подтверждения, отмены и переносы, низкие оценки NPS, проблемы с каналами.</div></div>
- <div class="mk a" style="--i:3"><h4><span>На сегодня</span><span>демо</span></h4>
-  <div class="task">Подтверждения записей<i>12</i></div><div class="task">Отмены и переносы<i>3</i></div><div class="task">Низкие оценки NPS<i>2</i></div><div class="task">Проблемы с каналами<i>1</i></div></div>
- <p class="src a" style="--i:4">Демонстрационный кабинет, данные условные. <a href="https://zabota.tech/cloud-new${UTM}" target="_blank">Что нового в платформе</a></p>`},
-scen:{d:0,g:['#E94B8A','#F0582A'],h:()=>`
- <div class="eb a" style="--i:0">Каждую потерю закрывает свой сценарий</div>
- <div class="h2 a" style="--i:1">Результаты <span class="gradA">клиник-партнёров</span></div>
- <p class="sub a" style="--i:2;font-size:14px;margin-top:8px">Нажимайте на карточки</p>
- <div class="fl a" style="--i:3">
-  <div class="fc"><div><span>Приглашение продолжить лечение</span><div class="more">281 пациент в одной клинике за всё время работы сценария.</div></div><b class="gradA">21,5 млн ₽</b></div>
-  <div class="fc"><div><span>Возврат отменивших визит</span><div class="more">605 пациентов в медцентре-партнёре.</div></div><b>16,2 млн ₽</b></div>
-  <div class="fc"><div><span>Одна акция для давно не приходивших</span><div class="more">Пациенты, которые давно не были, часто превращаются в длинные планы лечения.</div></div><b>+1,3 млн ₽</b></div>
-  <div class="fc"><div><span>Гигиена через 6 и 12 месяцев</span><div class="more">Приглашения уходят автоматически, клиника получает довесок в месяц.</div></div><b>+30–150 тыс.</b></div>
- </div>
- <p class="src a" style="--i:4">Результаты клиник-партнёров Заботы 2.0 за всё время работы сценария, вебинар 16.12.2026.</p>`},
-ai:{d:0,g:['#7A5CFF','#F0582A'],tag:'chat',scroll:1,h:()=>`
- <div class="eb a" style="--i:0">Новое · ИИ-агент</div>
- <div class="h2 a" style="--i:1">Акция за минуты <span class="gradA">вместо дней</span></div>
- <div class="pf a" style="--i:2"><div class="pn"><small>Боль</small>Новогоднюю акцию собирают долго: выгрузить сегмент, написать тексты, выбрать каналы.</div><div class="sl"><small>Решение</small>Агент делает это по голосовой задаче: считает пациентов, пишет тексты, подбирает каналы. Запускает акцию только человек.</div></div>
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Мы переделали кабинет: у администратора появился <span class="gradA">список дел на день</span></div>
+ <picture class="shot a" style="--i:2"><source media="(max-width:899px)" srcset="https://cdn.jsdelivr.net/gh/21alboff/zabota_ball@5ee4526c2b6cb5e8434c7b0352e61e8fdf404399/itogi_today_m.jpg"><img src="https://cdn.jsdelivr.net/gh/21alboff/zabota_ball@5ee4526c2b6cb5e8434c7b0352e61e8fdf404399/itogi_today.jpg" alt="Кабинет Заботы 2.0"></picture>
+ <p class="cap a" style="--i:3">Раздел «На сегодня»: подтверждения, отмены, низкие оценки и проблемы с каналами в одном окне.</p>
+`},
+ai:{d:0,g:['#7A5CFF','#F0582A'],tag:'chat',h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Потом научили Заботу <span class="gradA">собирать акции по одной фразе</span></div>
  <div class="chat" id="chat">
   <div class="bub u">🎙 Акция на профгигиену для тех, кто не был больше полугода</div>
-  <div class="bub b ok">✅ Черновик готов. Запускает акцию только человек.</div>
+  <div class="bub b ok">✅ Черновик готов: сегмент, тексты, каналы. Запускает акцию только человек.</div>
  </div>
- <div class="steps a" style="--i:3"><div class="step"><b class="gradA">71</b><small>пациент и 1 млн ₽ с одной новогодней акции</small></div><div class="step"><b>3,46 млн</b><small>80 пациентов за два месяца с сезонной</small></div></div>
- <p class="src a" style="--i:4">Данные клиник-партнёров.</p>`},
-mis:{d:0,g:['#F0582A','#FFB347'],tag:'mis',h:()=>`
- <div class="eb a" style="--i:0">Интеграции</div>
- <div class="h2 a" style="--i:1">Ваша МИС <span class="gradA">уже в списке?</span></div>
- <p class="sub a" style="--i:2;font-size:15px">Подключаем под ключ силами специалистов Заботы. Отметьте свою, мы подставим её в заявку.</p>
- <div class="mis a" style="--i:3" id="misL">${['iDent','Medods','YCLIENTS','Renovatio','StomX','StomPro','1С','Инфоклиника','Дента (АП-Dent)','Архимед','Medialog','Universe Soft','Другая'].map(x=>`<span>${x}</span>`).join('')}</div>`},
-proof:{d:9,g:['#FFB347','#E94B8A'],h:()=>`
- <div class="eb a" style="--i:0">Что это даёт</div>
- <div class="h2 a" style="--i:1">Клиники, которые работают с базой</div>
- <div class="steps a" style="--i:2"><div class="step"><b class="gradA">+<span data-n="23.1" data-d="1">0</span>%</b><small>к выручке</small></div><div class="step"><b>+<span data-n="10.7" data-d="1">0</span>%</b><small>к среднему чеку</small></div></div>
- <div class="steps a" style="--i:3"><div class="step"><b>2–3</b><small>месяца окупаемость сервиса в среднем</small></div></div>
- <p class="sub a" style="--i:4;font-size:16px">Начните с простого: напоминания, приглашения продолжить лечение, гигиена через 6 и 12 месяцев. Считайте результат в рублях.</p>
- <p class="src a" style="--i:5">Медианы по клиникам Заботы 2.0, вебинар 16.12.2026.</p>`},
-// ---------- текущим клиентам
-money:{d:0,g:['#E94B8A','#F0582A'],tag:'fv',h:()=>`
- <div class="eb a" style="--i:0">«Деньги. Деньги. Деньги.»</div>
- <div class="h2 a" style="--i:1">Из 100 записавшихся <span class="gradA">доходят 4</span></div>
+ <p class="cap a" style="--i:3">ИИ-агент собирает акцию по голосовой задаче.</p>
+ <p class="src a" style="--i:4">Данные клиник-партнёров: 71 пациент и 1 млн ₽ с одной новогодней акции.</p>`},
+funnel:{d:0,g:['#F0582A','#E94B8A'],tag:'flow',h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">А рассылки научились <span class="gradA">вести пациента до записи</span></div>
+ <div class="flow a" style="--i:2" id="flow"><span>Сразу: опрос и памятка</span><em>→</em><span>7 дней: приглашение к имплантологу</span><em>→</em><span>14 дней: мифы об имплантации</span><em>→</em><span>30 дней: последствия</span></div>
+ <p class="cap a" style="--i:3">Многошаговые воронки: не ответил — придёт продолжение, ответил — лишнего не придёт.</p>
+ <p class="src a" style="--i:4">Пример из практики сети клиник, вебинар Заботы 16.12.2026.</p>`},
+t1:{d:0,g:['#E94B8A','#7A5CFF'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Деньги в этом году считали все: <span class="gradA">рынок вырос, а прибыль — нет</span></div>
+ <div class="steps a" style="--i:2"><div class="step"><b class="gradA">+16%</b><small>оборот платной стоматологии, сентябрь к сентябрю</small></div><div class="step"><b>+20%</b><small>издержки: материалы и лаборатории</small></div></div>
+ <p class="cap a" style="--i:3">Рынок рос за счёт цены, а не потока пациентов: обращения всего +1,8%.</p>
+ <p class="src a" style="--i:4">DentalData (сентябрь 2026), «Коммерсантъ» 16.06.2026; издержки — оценка участников рынка.</p>`},
+fact:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Часть денег терялась <span class="gradA">ещё до первого приёма</span></div>
+ <div class="bigfact gradA a" style="--i:2">15%</div>
+ <p class="cap a" style="--i:3">записавшихся не приходят на первичный приём: из 100 приходят 85.</p>
+ <p class="src a" style="--i:4">Источник: <a href="https://lp.zabota.tech/patient_flow" target="_blank">исследование Заботы 2.0 и НИУ ВШЭ «Потери пациентов клиниками»</a>, более 2 млн записей.</p>`},
+money:{d:0,g:['#E94B8A','#7A5CFF'],tag:'fv',h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">А до профилактики доходят единицы: <span class="gradA">4 из 100</span></div>
  <div class="fv a" style="--i:2" id="fv"></div>
  <div class="tip" id="tip">Нажмите на этап, чтобы увидеть, где провал.</div>
- <div class="card a" style="--i:3;margin-top:8px;display:flex;gap:12px;align-items:center"><b class="gradA" style="font-size:32px;font-weight:900;letter-spacing:-.04em;white-space:nowrap">≈1 млн ₽</b><span style="font-size:13px;color:var(--mut);font-weight:500;line-height:1.3">теряет клиника с каждых 100 записей: 96 потерянных визитов по среднему чеку 10,9 тыс. ₽</span></div>
- <p class="src a" style="--i:4">Исследование Заботы 2.0 и НИУ ВШЭ, более 2 млн записей. Модельный расчёт.</p>`},
-rfm:{d:0,g:['#7A5CFF','#E94B8A'],tag:'rfm',h:()=>`
- <div class="eb a" style="--i:0">RFM-анализ</div>
- <div class="h2 a" style="--i:1">Кому писать <span class="gradA">в первую очередь</span></div>
- <p class="sub a" style="--i:2;font-size:15px;margin-top:10px"><b style="color:#fff">R</b> давность визита, <b style="color:#fff">F</b> частота, <b style="color:#fff">M</b> сумма. Три цифры делят базу на понятные группы.</p>
- <div class="chips a" style="--i:3" id="rfmC"><button class="chip sel" data-k="0">Постоянные</button><button class="chip" data-k="1">Под риском</button><button class="chip" data-k="2">Спящие</button><button class="chip" data-k="3">Новые</button></div>
- <div class="card a" style="--i:4;margin-top:16px;min-height:130px" id="rfmT"></div>
- <p class="src a" style="--i:5">Сегменты считаются автоматически, подробности покажем на демонстрации.</p>`},
-loyal:{d:0,g:['#FFB347','#E94B8A'],h:()=>`
- <div class="eb a" style="--i:0">Система лояльности</div>
- <div class="h2 a" style="--i:1">Причина <span class="gradA">вернуться</span> без скидок</div>
- <p class="sub a" style="--i:2;font-size:14px;margin-top:8px">Идеи механик, нажимайте</p>
- <div class="fl a" style="--i:3">
-  <div class="fc"><div><span>Баллы за визит и рекомендацию</span><div class="more">Пациент копит баллы и тратит их на гигиену или консультацию.</div></div><b>🎁</b></div>
-  <div class="fc"><div><span>Подарок к гигиене через 6 и 12 месяцев</span><div class="more">Автоматическое приглашение с небольшим бонусом за возвращение.</div></div><b>🦷</b></div>
-  <div class="fc"><div><span>Семейные привилегии</span><div class="more">Рекомендация семье и друзьям приносит бонус обоим.</div></div><b>👨‍👩‍👧</b></div>
-  <div class="fc"><div><span>Статусы для постоянных пациентов</span><div class="more">Приоритетная запись и персональные приглашения для тех, кто приходит регулярно.</div></div><b>⭐</b></div>
- </div>`},
-funnel:{d:0,g:['#F0582A','#7A5CFF'],tag:'flow',h:()=>`
- <div class="eb a" style="--i:0">Новое · Многошаговые воронки</div>
- <div class="h2 a" style="--i:1">Рассылка следит <span class="gradA">за каждым пациентом</span></div>
- <div class="pf a" style="--i:2"><div class="pn"><small>Боль</small>Обычная рассылка шлёт одно сообщение всем. Ответившему приходит лишнее, а не ответивший теряется: после удаления зуба пациент не доходит до имплантации.</div><div class="sl"><small>Решение</small>Воронка ведёт каждого: ответил, второе не уйдёт. Не ответил, продолжение или задача администратору на прозвон. Записался, цель достигнута.</div></div>
- <div class="flow a" style="--i:3" id="flow"><span>Сразу: опрос и памятка</span><em>→</em><span>7 дней: приглашение к имплантологу</span><em>→</em><span>14 дней: мифы об имплантации</span><em>→</em><span>30 дней: последствия отсутствия зубов</span></div>
- <p class="src a" style="--i:4">Без скидок, через информирование. Пример из практики сети, вебинар 16.12.2026.</p>`},
-safe:{d:9,g:['#FFB347','#F0582A'],h:()=>`
- <div class="eb a" style="--i:0">Бережная отправка</div>
- <div class="big gradA a" style="--i:1"><span data-n="41" data-s="%">0</span></div>
- <div class="h2 a" style="--i:2">блокировок MAX не связаны с автоматическими рассылками</div>
- <p class="sub a" style="--i:3;font-size:15px">207 из 505 эпизодов. Номер могут ограничить из-за жалоб. Что делает Забота:</p>
- <div class="fl a" style="--i:4"><div class="fc o" style="min-height:0;padding:11px 16px"><span>Лимит отправок новым получателям и на пациента</span></div><div class="fc o" style="min-height:0;padding:11px 16px"><span>Прогрев: новый номер набирает объём 14 дней</span></div><div class="fc o" style="min-height:0;padding:11px 16px"><span>Запасной номер MAX подхватит отправки</span></div><div class="fc o" style="min-height:0;padding:11px 16px"><span>Кабинет сообщит, если привязка требует внимания</span></div></div>
- <p class="src a" style="--i:5">Данные Заботы 2.0, вебинар 16.12.2026.</p>`},
-pract:{d:9,g:['#E94B8A','#FFB347'],h:()=>`
- <div class="eb a" style="--i:0">Совет практика</div>
- <div class="h2 a" style="--i:1">С чего начать <span class="gradA">и за чем следить</span></div>
- <div class="card a" style="--i:2;margin-top:16px"><div class="eb" style="margin:0 0 8px">С чего начать</div><div style="font-size:15px;font-weight:600;line-height:1.5">Напоминания о записи<br>Приглашения продолжить лечение<br>Гигиена через 6 и 12 месяцев<br>Акция для давно не приходивших</div></div>
- <div class="card a" style="--i:3;margin-top:12px"><div class="eb" style="margin:0 0 8px">На что смотреть</div><div style="font-size:15px;font-weight:600;line-height:1.5">Сколько пациентов пришло<br>Выручка с учётом визитов за 6 месяцев<br>Средний чек<br>Обрабатывают ли администраторы ответы</div></div>
- <div class="steps a" style="--i:4"><div class="step"><b class="gradA">+23,1%</b><small>к выручке у клиник, которые работают с базой</small></div></div>
- <p class="src a" style="--i:5">Медианы по клиникам Заботы 2.0.</p>`},
-// ---------- общие темы года
-t1:{d:9,g:['#E94B8A','#F0582A'],h:()=>`
- <div class="eb a" style="--i:0">Тема 1 · Окупаемость</div>
- <div class="h2 a" style="--i:1">Выручка растёт.<br><span class="gradA">Прибыль — нет.</span></div>
- <div class="steps a" style="--i:2"><div class="step"><b class="gradA">+<span data-n="16" data-d="0">0</span>%</b><small>оборот платной стоматологии, сентябрь к сентябрю</small></div><div class="step"><b>+<span data-n="20">0</span>%</b><small>издержки: материалы и лаборатории</small></div></div>
- <div class="steps a" style="--i:3"><div class="step"><b>+1,8%</b><small>обращения пациентов</small></div><div class="step"><b>14–17%</b><small>рост рынка в 2026 против 23% в 2025</small></div></div>
- <p class="sub a" style="--i:4;font-size:16px">Рынок растёт за счёт цены, а не пациентов. Новый пациент стоит около 10 000 ₽, а вернуть своего в 5–7 раз дешевле.</p>
- <p class="src a" style="--i:5">DentalData (сентябрь 2026), «Коммерсантъ» 16.06.2026; издержки — оценка участников рынка.</p>`},
-calc:{d:0,g:['#F0582A','#E94B8A'],tag:'calc',h:()=>`
- <div class="eb a" style="--i:0">Посчитайте сами</div>
- <div class="h2 a" style="--i:1">Сколько стоят <span class="gradA">пустые кресла</span></div>
- <div class="card a" style="--i:2;margin-top:18px">
-  <div class="f" style="margin-top:0"><label>Записей в месяц <span id="c1v">300</span></label><input id="c1" type="range" min="50" max="1500" step="10" value="300"></div>
-  <div class="f"><label>Не доходят до приёма <span id="c2v">18%</span></label><input id="c2" type="range" min="3" max="40" value="18"></div>
-  <div class="f"><label>Средний чек <span id="c3v">10 900 ₽</span></label><input id="c3" type="range" min="2000" max="40000" step="100" value="10900"></div>
- </div>
- <div class="a" style="--i:3;margin-top:18px"><div class="sub" style="margin:0">Теряете за год</div>
-  <div class="big gradA" style="font-size:clamp(46px,14vw,80px)" id="cres">0 ₽</div>
-  <p class="sub" id="cres2" style="font-size:15px;margin-top:8px"></p></div>
- <p class="src a" style="--i:4">Модельный расчёт. Доля 25% — допущение для примера, не гарантия результата.</p>`},
-t2:{d:9,g:['#FFB347','#F0582A'],tag:'chart',h:()=>`
- <div class="eb a" style="--i:0">Тема 2 · Блокировки мессенджеров</div>
- <div class="h2 a" style="--i:1">Один канал достаёт <span class="gradA">31%</span> пациентов. Четыре — <span class="gradA">82%</span></div>
- <div class="ch a" style="--i:2">${[['Email',98],['Telegram-бот',90],['MAX',85.3],['SMS',83],['Telegram',76.8],['Звонобот',69.6],['WhatsApp',37.1]].map(x=>`<div class="r"><span>${x[0]}</span><div class="t"><b data-w="${x[1]}" ${x[0]==='WhatsApp'?'style="background:linear-gradient(90deg,#8e8e93,#636366)"':''}></b></div><span class="v">${Math.round(x[1])}%</span></div>`).join('')}</div>
- <p class="sub a" style="--i:3;font-size:15px">WhatsApp в России заблокирован, пациенты переезжают в MAX и Telegram. Поэтому клиники перешли на каскад: бесплатное, потом дешёвое, SMS последней.</p>
- <p class="src a" style="--i:4">Доставка внутри канала среди тех, у кого он есть; напрямую каналы сравнивать нельзя. <a href="${GJ}kaskadnye-otpravki${UTM}" target="_blank">Исследование Заботы</a></p>`},
-t4:{d:0,g:['#F0582A','#FFB347'],h:()=>`
- <div class="eb a" style="--i:0">Тема 4 · Налоги и закон</div>
- <div class="h2 a" style="--i:1">Налоги 2027: <span class="gradA">что проверить до 31 декабря</span></div>
- <p class="sub a" style="--i:2;margin-top:8px;font-size:14px">Нажимайте на карточки</p>
- <div class="fl a" style="--i:3">
-  <div class="fc"><div><span>Общая ставка НДС</span><div class="more">Для упрощёнки действуют специальные 5% и 7%. Они не дают права на вычет входного НДС.</div></div><b class="gradA">22%</b></div>
-  <div class="fc"><div><span>Порог освобождения от НДС</span><div class="more">Остаётся прежним. А лимит патента падает с 20 до 15 млн ₽, и налоговые каникулы для ИП отменяются.</div></div><b>20 млн ₽</b></div>
-  <div class="fc"><div><span>Лимит дохода для УСН</span><div class="more">В 2026 было 490,5 млн. Ставка НДС 5% до 288,25 млн, 7% до 518,85 млн.</div></div><b>518,85 млн</b></div>
-  <div class="fc"><div><span>Страховые взносы МСП</span><div class="more">С 2026 года 30% вместо 15% с части зарплат выше 1,5 МРОТ.</div></div><b>15→30%</b></div>
- </div>
- <p class="src a" style="--i:4">Источники: <a href="https://t-j.ru/news/novosti-biznesa-january-27/" target="_blank">Т—Ж</a>, <a href="https://e-kontur.ru/blog/16234/izmeneniya-usn-2027" target="_blank">Контур</a>. Не налоговая консультация: сверьтесь с бухгалтером.</p>`},
-t5:{d:9,g:['#E94B8A','#7A5CFF'],h:()=>`
- <div class="eb a" style="--i:0">Экономика и финансы</div>
- <div class="h2 a" style="--i:1">Рынок остыл. <span class="gradA">Не у всех.</span></div>
- <div class="steps a" style="--i:2"><div class="step"><b class="gradA">−<span data-n="25.7" data-d="1">0</span>%</b><small>новых стоматологий<br>янв–май 2026</small></div><div class="step"><b>14%</b><small>ключевая ставка, ЦБ сохранил 18 декабря</small></div></div>
- <p class="sub a" style="--i:3;font-size:16px">Спрос на дорогую имплантацию и ортодонтию снижается. Кризис для тех, кто ждёт новых пациентов, и рост для тех, кто работает с базой.</p>
- <p class="src a" style="--i:6">«Коммерсантъ» 16.06.2026 (Rusprofile); Новая газета и «Эксперт», 18.12.2026.</p>`},
-recap:{d:0,g:['#7A5CFF','#E94B8A'],tag:'recap',scroll:1,h:()=>`<div id="recap"></div>`},
-m1:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
- <div class="eb a" style="--i:0">Обновление Заботы</div>
- <div class="h2 tq a" style="--i:1">В этом году многое изменилось. <span class="gradA">Забота — не исключение</span></div>
- <div class="tri a" style="--i:2">
-  <div><small>Боль</small>Администратор не знает, кому позвонить в первую очередь<b>→ Кабинет «На сегодня»</b></div>
-  <div><small>Боль</small>Акцию собирают днями: сегмент, тексты, каналы<b>→ ИИ-агент</b></div>
-  <div><small>Боль</small>Рассылка шлёт одно сообщение всем, а пациенты теряются<b>→ Многошаговые воронки</b></div>
- </div>
- <p class="sub a" style="--i:3;font-size:16px">Три главные новинки облачной версии 2.0: у каждой своя боль клиники.</p>
- <p class="src a" style="--i:4">Ещё в обновлении: ИИ-куратор отвечает пациентам в каналах клиники и передаёт заявки администратору. Облачная версия 2.0, вебинар Заботы 16.12.2026.</p>`},
+ <p class="cap a" style="--i:3">≈1 млн ₽ теряет клиника с каждых 100 записей. Модельный расчёт.</p>
+ <p class="src a" style="--i:4">Источник: <a href="https://lp.zabota.tech/patient_flow" target="_blank">исследование Заботы 2.0 и НИУ ВШЭ «Потери пациентов клиниками»</a>.</p>`},
+scen:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Эти деньги можно вернуть: <span class="gradA">у каждой потери свой сценарий</span></div>
+ <div class="bigfact sm gradA a" style="--i:2">21,5 млн ₽</div>
+ <p class="cap a" style="--i:3">вернула одна клиника приглашением продолжить лечение: 281 пациент.</p>
+ <p class="src a" style="--i:4">Результат клиники-партнёра Заботы 2.0, вебинар 16.12.2026.</p>`},
 m3:{d:0,g:['#FFB347','#F0582A'],h:()=>`
- <div class="eb a" style="--i:0">Блокировки мессенджеров</div>
+ <div class="eb a" style="--i:0">x</div>
  <div class="h2 tq a" style="--i:1">Были и блокировки мессенджеров. <span class="gradA">Как мы с ними справлялись</span></div>
- <div class="steps a" style="--i:2"><div class="step"><b class="gradA">~91%</b><small>доставляемость в каскаде каналов</small></div><div class="step"><b>~70%</b><small>сообщений уходит через бесплатные каналы</small></div></div>
- <p class="sub a" style="--i:3;font-size:16px">Дальше три слайда: сравнение каналов, каскад и бережная отправка.</p>
- <p class="src a" style="--i:4">Данные Заботы 2.0 по каскадной отправке.</p>`},
-m4:{d:0,g:['#F0582A','#FFB347'],h:()=>`
- <div class="eb a" style="--i:0">Налоги и закон</div>
- <div class="h2 tq a" style="--i:1">Не обошлось и без законов. <span class="gradA">С 1 января 2027 всё меняется</span></div>
- <div class="steps a" style="--i:2"><div class="step"><b class="gradA">22%</b><small>общая ставка НДС</small></div><div class="step"><b>518,85 млн ₽</b><small>новый лимит дохода для УСН</small></div></div>
- <p class="sub a" style="--i:3;font-size:16px">Дальше три слайда: НДС и УСН, ИП и патент, мелочи, о которых забывают.</p>
- <p class="src a" style="--i:4">Справочная информация, сверьтесь с бухгалтером.</p>`},
-tx2:{d:0,g:['#E94B8A','#F0582A'],h:()=>`
- <div class="eb a" style="--i:0">ИП и патент</div>
- <div class="h2 a" style="--i:1">Что изменится <span class="gradA">для ИП</span></div>
- <p class="sub a" style="--i:2;margin-top:8px;font-size:14px">Нажимайте на карточки</p>
- <div class="fl a" style="--i:3">
-  <div class="fc"><div><span>Лимит дохода на патенте</span><div class="more">Было 20 млн ₽.</div></div><b class="gradA">15 млн ₽</b></div>
-  <div class="fc"><div><span>Налоговые каникулы для ИП</span><div class="more">Отменяются для ИП на УСН и патенте.</div></div><b>отмена</b></div>
-  <div class="fc"><div><span>Взносы ИП за себя</span><div class="more">Плюс 3 764 ₽. Максимум дополнительного взноса 342 923 ₽.</div></div><b>61 154 ₽</b></div>
-  <div class="fc"><div><span>МРОТ</span><div class="more">От него считаются многие взносы и лимиты.</div></div><b>28 935 ₽</b></div>
- </div>
- <p class="src a" style="--i:4">Источники: <a href="https://t-j.ru/news/novosti-biznesa-january-27/" target="_blank">Т—Ж</a>, <a href="https://e-kontur.ru/blog/16234/izmeneniya-usn-2027" target="_blank">Контур</a>.</p>`},
+ <p class="cap a" style="--i:2">WhatsApp в России заблокирован, а MAX блокирует номера по жалобам.</p>
+ <p class="src a" style="--i:3"><a href="https://www.nbcnews.com/world/russia/russia-whatsapp-blocked-max-telegram-putin-war-ukraine-rcna258705" target="_blank">NBC News</a>, <a href="https://www.bfm.ru/news/591169" target="_blank">BFM</a>.</p>`},
+t2:{d:0,g:['#FFB347','#F0582A'],tag:'chart',h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Сначала поняли, <span class="gradA">кого достаёт какой канал</span></div>
+ <div class="ch a" style="--i:2">${[['Email',98],['Telegram-бот',90],['MAX',85.3],['SMS',83],['Telegram',76.8],['Звонобот',69.6],['WhatsApp',37.1]].map(x=>`<div class="r"><span>${x[0]}</span><div class="t"><b data-w="${x[1]}" ${x[0]==='WhatsApp'?'style="background:linear-gradient(90deg,#8e8e93,#636366)"':''}></b></div><span class="v">${Math.round(x[1])}%</span></div>`).join('')}</div>
+ <p class="cap a" style="--i:3">Один канал достаёт 31% пациентов, четыре вместе — 82%.</p>
+ <p class="src a" style="--i:4">Доставка внутри канала среди тех, у кого он есть. <a href="${GJ}kaskadnye-otpravki${UTM}" target="_blank">Исследование Заботы</a>, 17,35 млн сообщений.</p>`},
+casc:{d:0,g:['#FFB347','#F0582A'],tag:'mock',h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Потом выстроили каскад: <span class="gradA">сначала бесплатное, потом платное</span></div>
+ <picture class="shot a" style="--i:2"><source media="(max-width:899px)" srcset="https://cdn.jsdelivr.net/gh/21alboff/zabota_ball@5ee4526c2b6cb5e8434c7b0352e61e8fdf404399/itogi_cascade_m.jpg"><img src="https://cdn.jsdelivr.net/gh/21alboff/zabota_ball@5ee4526c2b6cb5e8434c7b0352e61e8fdf404399/itogi_cascade.jpg" alt="Кабинет Заботы 2.0"></picture>
+ <p class="cap a" style="--i:3">Если один канал не доставил сообщение, Забота пробует следующий.</p>
+`},
+safe:{d:0,g:['#FFB347','#F0582A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">И научили Заботу <span class="gradA">беречь номер</span></div>
+ <div class="bigfact gradA a" style="--i:2">41%</div>
+ <p class="cap a" style="--i:3">блокировок MAX не связаны с автоматическими рассылками: хватает жалоб на ручное напоминание администратора.</p>
+ <p class="src a" style="--i:4">207 из 505 разобранных случаев. Данные Заботы 2.0, вебинар 16.12.2026.</p>`},
+m4:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Не обошлось и без законов. <span class="gradA">В 2026 году изменились налоги</span></div>
+ <p class="cap a" style="--i:2">Что поменялось для клиник на упрощёнке и патенте.</p>
+ <p class="src a" style="--i:3">Источники: <a href="https://www.klerk.ru/blogs/klerk/720926/" target="_blank">Клерк</a>, <a href="https://etiketka-media.ru/blog/2026-03-05-nalogi-msb-2026/" target="_blank">Этикетка</a>, <a href="https://e-kontur.ru/blog/16234/izmeneniya-usn-2027" target="_blank">Контур</a>. Справочная информация, сверьтесь с бухгалтером.</p>`},
+t4:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Первым делом вырос <span class="gradA">НДС</span></div>
+ <div class="bigfact gradA a" style="--i:2">22%</div>
+ <p class="cap a" style="--i:3">общая ставка НДС с 1 января 2026 года, раньше было 20%.</p>
+ <p class="src a" style="--i:4">Федеральный закон № 425-ФЗ от 28.11.2025. Источники: <a href="https://www.klerk.ru/blogs/klerk/720926/" target="_blank">Клерк</a>, <a href="https://etiketka-media.ru/blog/2026-03-05-nalogi-msb-2026/" target="_blank">Этикетка</a>, <a href="https://e-kontur.ru/blog/16234/izmeneniya-usn-2027" target="_blank">Контур</a>.</p>`},
+tx2:{d:0,g:['#E94B8A','#7A5CFF'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Упрощёнка осталась, но <span class="gradA">теперь с НДС</span></div>
+ <div class="bigfact sm gradA a" style="--i:2">5% и 7%</div>
+ <p class="cap a" style="--i:3">специальные ставки НДС для упрощёнки без вычета входного НДС. Освобождение при доходе до 20 млн ₽.</p>
+ <p class="src a" style="--i:4">5% при доходе от 20 до 272,5 млн ₽, 7% до 490,5 млн ₽. Источники: <a href="https://www.klerk.ru/blogs/klerk/720926/" target="_blank">Клерк</a>, <a href="https://etiketka-media.ru/blog/2026-03-05-nalogi-msb-2026/" target="_blank">Этикетка</a>, <a href="https://e-kontur.ru/blog/16234/izmeneniya-usn-2027" target="_blank">Контур</a>.</p>`},
 tx3:{d:0,g:['#7A5CFF','#F0582A'],h:()=>`
- <div class="eb a" style="--i:0">Мелочи, которые стоят денег</div>
- <div class="h2 a" style="--i:1">Что проверить <span class="gradA">до 31 декабря</span></div>
- <p class="sub a" style="--i:2;margin-top:8px;font-size:14px">Нажимайте на карточки</p>
- <div class="fl a" style="--i:3">
-  <div class="fc"><div><span>Штраф за опоздание с декларацией</span><div class="more">Раньше было от 1 000 ₽.</div></div><b class="gradA">от 2 600 ₽</b></div>
-  <div class="fc"><div><span>Пошлина за лицензию медицинской деятельности</span><div class="more">За изменения в реестре лицензий 7 500 ₽.</div></div><b>15 000 ₽</b></div>
-  <div class="fc"><div><span>Переводы между физлицами</span><div class="more">ЦБ будет передавать в ФНС сведения о физлицах, на счета которых регулярно поступают переводы от других физлиц. Расчётные счета ИП это не затрагивает.</div></div><b>ЦБ → ФНС</b></div>
- </div>
- <p class="src a" style="--i:4">Не налоговая консультация: сверьтесь с бухгалтером.</p>`},
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">А ИП платили за себя <span class="gradA">фиксированные взносы</span></div>
+ <div class="bigfact sm gradA a" style="--i:2">57 390 ₽</div>
+ <p class="cap a" style="--i:3">фиксированные взносы ИП за себя в 2026 году, плюс 1% с дохода свыше 300 тыс. ₽.</p>
+ <p class="src a" style="--i:4">Источник: <a href="https://www.klerk.ru/blogs/klerk/720926/" target="_blank">Клерк</a>, <a href="https://etiketka-media.ru/blog/2026-03-05-nalogi-msb-2026/" target="_blank">Этикетка</a>, <a href="https://e-kontur.ru/blog/16234/izmeneniya-usn-2027" target="_blank">Контур</a>. Не налоговая консультация.</p>`},
+t5:{d:0,g:['#E94B8A','#7A5CFF'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">И наконец, экономика. <span class="gradA">Рынок остыл, но не для всех</span></div>
+ <div class="steps a" style="--i:2"><div class="step"><b class="gradA">−25,7%</b><small>новых стоматологий, январь–май 2026</small></div><div class="step"><b>+14–17%</b><small>рост рынка в 2026 против 23% в 2025</small></div></div>
+ <p class="src a" style="--i:3">«Коммерсантъ» 16.06.2026 (Rusprofile); DentalData.</p>`},
+stavka:{d:0,g:['#E94B8A','#7A5CFF'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">К декабрю ключевая ставка <span class="gradA">остановилась на 14%</span></div>
+ <div class="bigfact gradA a" style="--i:2">14%</div>
+ <p class="cap a" style="--i:3">ЦБ сохранил ставку 18 декабря в третий раз подряд.</p>
+ <p class="src a" style="--i:4"><a href="https://expert.ru/news/tsb-sokhranil-klyuchevuyu-stavku-na-urovne-14-v-tretiy-raz-podryad" target="_blank">«Эксперт»</a>, 18.12.2026.</p>`},
+proof:{d:0,g:['#FFB347','#F0582A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">А клиники, которые работали с базой, <span class="gradA">выросли</span></div>
+ <div class="steps a" style="--i:2"><div class="step"><b class="gradA">+23,1%</b><small>к выручке</small></div><div class="step"><b>+10,7%</b><small>к среднему чеку</small></div></div>
+ <p class="src a" style="--i:3">Медианы по клиникам Заботы 2.0, вебинар 16.12.2026.</p>`},
 jrn:{d:0,g:['#E94B8A','#7A5CFF'],h:()=>`
- <div class="eb a" style="--i:0">Что почитать</div>
- <div class="h2 a" style="--i:1">Два материала <span class="gradA">для планирования 2027</span></div>
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Хотите разобраться глубже? <span class="gradA">В Журнале есть два материала</span></div>
  <a class="lk a" style="--i:2" target="_blank" href="${GJ}antikrizis-kliniki${UTM}">🚨 Когда всё нестабильно в клинике<small>Антикризисный план в Журнале</small></a>
  <a class="lk a" style="--i:3" target="_blank" href="${GJ}finmodel-kliniki${UTM}">🕵 Пациентов много, а где деньги<small>Финмодель клиники</small></a>
- <p class="src a" style="--i:4">Ключевая ставка 14%, ЦБ сохранил её 18 декабря. Новая газета и «Эксперт», 18.12.2026.</p>`},
+`},
+recap:{d:0,g:['#7A5CFF','#E94B8A'],tag:'recap',scroll:1,h:()=>`<div id="recap"></div>`},
 quiz:{d:0,g:['#7A5CFF','#F0582A'],tag:'quiz',h:()=>`<div id="quiz"></div>`},
 res:{d:0,g:['#F0582A','#FFB347'],tag:'res',h:()=>`<div id="res"></div>`},
-cta:{d:0,g:['#E94B8A','#F0582A'],tag:'cta',scroll:1,h:()=>{const nb=P.role==='nb';return`
+cta:{d:0,g:['#E94B8A','#F0582A'],tag:'cta',scroll:1,h:()=>{const nb=P.role!=='cl';return`
  <div class="eb a" style="--i:0">2027 · заложите прибыль сейчас</div>
- <div class="h2 a" style="--i:1">${P.name?esc(P.name)+', ':''}${nb?'покажем Заботу <span class="gradA">на ваших задачах</span>':'разберём <span class="gradA">вашу базу</span>'}</div>
- <p class="sub a" style="--i:2;font-size:16px">${nb?'Демонстрация 30 минут: кабинет, каскад каналов и расчёт, сколько вернёт ваша база.':'Консультация специалиста: разберём потери по воронке, RFM-сегменты и соберём новогоднюю акцию.'}</p>
+ <div class="h2 a" id="ctaH" style="--i:1">${P.name?esc(P.name)+', ':''}${nb?'покажем Заботу <span class="gradA">на ваших задачах</span>':'разберём <span class="gradA">вашу базу</span>'}</div>
+ <div class="tabs a" style="--i:2" id="roleT"><button type="button" data-r="nb" class="${P.role==='nb'?'sel':''}">Только знакомлюсь с Заботой</button><button type="button" data-r="cl" class="${P.role==='cl'?'sel':''}">Уже работаем с Заботой</button></div>
+ <p class="sub a" id="ctaS" style="--i:2;font-size:16px">${nb?'Демонстрация 30 минут: кабинет, каскад каналов и расчёт, сколько вернёт ваша база.':'Консультация специалиста: разберём потери по воронке, RFM-сегменты и соберём новогоднюю акцию.'}</p>
  <form class="fm a" style="--i:3" id="frm" novalidate>
   <input class="in" name="name" placeholder="Имя" autocomplete="given-name" value="${esc(P.name)}">
   <input class="in" name="phone" placeholder="Телефон" type="tel" autocomplete="tel">
@@ -477,17 +386,17 @@ cta:{d:0,g:['#E94B8A','#F0582A'],tag:'cta',scroll:1,h:()=>{const nb=P.role==='nb
   <input class="in" name="mis" placeholder="Какая МИС (по желанию)" value="${esc(P.mis||'')}">
   <label class="chk"><input type="checkbox" name="agree"><span>Согласен на <a href="https://zabota.tech/personal" target="_blank">обработку персональных данных</a> и с <a href="https://zabota.tech/privacypolicy" target="_blank">политикой</a>. Нужен телефон или email.</span></label>
   <div class="err" id="ferr"></div>
-  <button class="btn" type="submit">${nb?'Записаться на демонстрацию':'Получить консультацию'}</button>
+  <button class="btn" id="ctaB" type="submit">${nb?'Записаться на демонстрацию':'Получить консультацию'}</button>
  </form>
  <div class="row a" style="--i:4"><button class="btn g" style="height:44px;font-size:14px" id="shr">Поделиться</button><a class="btn g" style="height:44px;font-size:14px" target="_blank" href="https://zabota.tech/guide${UTM}">Журнал Заботы</a></div>
  <p class="sub a" style="--i:5;font-size:13px">С наступающим! Забота 2.0 желает клиникам загруженных расписаний в 2027 году 🎄</p>`}}
 };
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function recapInit(){const el=$('#recap');if(!el)return;
- const skip=['intro','recap','quiz','res','cta'],items=[];
+ const skip=['recap','quiz','res','cta'],items=[];
  order.forEach((id,k)=>{if(skip.includes(id)||(TH[id]&&!TH[id][1]))return;const s=slides[k],eb=s.querySelector('.eb'),h=s.querySelector('.h2');
-  const e=(eb?eb.textContent:'').trim(),t=(h?h.textContent:'').replace(/\s+/g,' ').trim();
-  const tt=id==='nums'?'3000+ клиник и 17,35 млн сообщений пациентам':t.replace(/([.!?»])(?=[А-ЯЁA-Z])/g,'$1 ');items.push({k,e:e||'Забота 2.0',t:tt.length>62?tt.slice(0,60)+'…':tt,g:S[id].g})});
+  const e=id==='intro'?TP[0]:(eb?eb.textContent:'').trim(),t=(h?h.textContent:'').replace(/\s+/g,' ').trim();
+  const tt=id==='intro'?'Забота — не исключение':id==='nums'?'3000+ клиник и 17,35 млн сообщений пациентам':t.replace(/([.!?»])(?=[А-ЯЁA-Z])/g,'$1 ');items.push({k,e:e||'Забота 2.0',t:tt.length>62?tt.slice(0,60)+'…':tt,g:S[id].g})});
  window.__recapItems=items;
  el.innerHTML=`<div class="eb a" style="--i:0">${P.name?esc(P.name)+', вот':'Вот'} ваши итоги</div>
  <div class="rc a" style="--i:1">${items.map(x=>`<button class="rb" data-k="${x.k}" style="--c1:${x.g[0]};--c2:${x.g[1]}"><small>${esc(x.e)}</small><span>${esc(x.t)}</span></button>`).join('')}</div>
@@ -516,25 +425,19 @@ function recapSave(){const it=window.__recapItems||[],W=1080,H=1920,c=document.c
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='itogi-2026-zabota.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')}
 
 function plan(){
- const sel=P.interests,has=k=>sel.includes(k),nb=P.role==='nb';
- const ex=['mis','rfm','loyal'].filter(has);
- const t=[['m1','ui','ai','funnel'],['t1','money','calc','scen'],['m3','t2','casc','safe'],['m4','t4','tx2','tx3'],['t5','proof','pract','jrn']];
+ const t=[['intro','ui','ai','funnel'],['t1','fact','money','scen'],['m3','t2','casc','safe'],['m4','t4','tx2','tx3'],['t5','stavka','proof','jrn']];
  TH={};t.forEach((g,n)=>g.forEach((id,k)=>TH[id]=[n+1,k===0]));
- return ['intro','nums',...(nb?['platform']:[]),...t.flat(),...ex,'recap','quiz','res','cta']}
+ return [...t.flat(),'recap','quiz','res','cta']}
 let TH={};
 const TP=['Обновление Заботы','Окупаемость','Блокировки мессенджеров','Налоги и закон','Экономика и финансы'];
-const HK={t1:'Рынок рос, но кошелёк клиники этого не почувствовал',ui:'Во-первых, мы переделали кабинет под тех, кто работает в нём каждую смену',ai:'Во-вторых, научили Заботу собирать акции по одной фразе',funnel:'И в-третьих, рассылка научилась следить за каждым пациентом',
- money:'Посмотрим, где именно теряются деньги',calc:'Прикинем, во сколько это обходится вашей клинике',scen:'Хорошая новость: каждую потерю можно закрыть',
- t2:'Сначала посмотрим, какой канал достаёт каких пациентов',casc:'Мы выстроили каскад: бесплатное первым',safe:'И научили Заботу беречь ваш номер',
- t4:'Для начала НДС и упрощёнка',tx2:'Дальше то, что касается ИП',tx3:'И мелочи, которые легко упустить',
- t5:'Наконец, экономика: год закончился на высокой ставке',proof:'Но у тех, кто работает с базой, цифры другие',pract:'С чего мы советуем начать в январе',jrn:'И что почитать на каникулах'};
+const HK={};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const slidesEl=$('#slides'),barsEl=$('#bars');
 let order=[],slides=[],bars=[],cur=-1,t0=0,paused=false,elapsed=0,started=false;
 function build(){order=plan();slidesEl.innerHTML='';barsEl.innerHTML='';
- order.forEach(id=>{const d=document.createElement('section');d.className='slide'+(S[id].scroll?' scroll':'');d.innerHTML=S[id].h();if(TH[id]){const e=d.querySelector('.eb'),n=TH[id][0],tp=TP[n-1];if(e){const own=e.textContent.replace(/^Тема \d · /,'').trim();e.textContent=TH[id][1]||own===tp?tp:tp+' · '+own}
-  if(HK[id]&&e){e.insertAdjacentHTML('afterend','<p class="hk a" style="--i:0">'+HK[id]+'</p>')}
+ order.forEach(id=>{const d=document.createElement('section');d.className='slide'+(S[id].scroll?' scroll':'');d.innerHTML=S[id].h();if(TH[id]){const e=d.querySelector('.eb'),n=TH[id][0],tp=TP[n-1];if(e&&id!=='intro'){const own=e.textContent.replace(/^Тема \d · /,'').trim();e.textContent=tp}
+  if(false){e.insertAdjacentHTML('afterend','<p class="hk a" style="--i:0">'+HK[id]+'</p>')}
   d.classList.add(TH[id][1]?'th-main':'th-sup');d.dataset.th=n}slidesEl.appendChild(d);barsEl.insertAdjacentHTML('beforeend','<i><b></b></i>')});
  slides=$$('.slide');bars=$$('#bars i b')}
 function count(el){const n=parseFloat(el.dataset.n),d=+el.dataset.d||0,s=el.dataset.s||'',st=performance.now();(function f(now){const p=Math.min(1,(now-st)/1600),e=1-Math.pow(1-p,3);el.textContent=(n*e).toFixed(d).replace('.',',')+(p<1?'':s);if(p<1)requestAnimationFrame(f)})(st)}
@@ -595,13 +498,20 @@ function showRes(){if(!quizDone){$('#res').innerHTML='';return}const sc=qa.reduc
  <div class="h1 gradA a" style="--i:1;margin-top:8px">${T.n}</div><p class="sub a" style="--i:2">${P.name?esc(P.name)+', ':''}${T.t}</p>
  <div class="eb a" style="--i:3;margin-top:22px">Начните с этого в 2027</div>`+T.a.map((x,k)=>`<a class="lk a" style="--i:${4+k}" target="_blank" href="${GJ}${x[1]}${UTM}">📖 ${x[0]}</a>`).join('');confetti()}
 // form
-function ctaInit(){const f=$('#frm');if(!f||f._b)return;f._b=1;f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),er=$('#ferr');
+function ctaInit(){const f=$('#frm');if(!f||f._b)return;f._b=1;
+ const setRole=r=>{P.role=r;const nb=r!=='cl',n=P.name?esc(P.name)+', ':'';
+  $('#ctaH').innerHTML=n+(nb?'покажем Заботу <span class="gradA">на ваших задачах</span>':'разберём <span class="gradA">вашу базу</span>');
+  $('#ctaS').textContent=nb?'Демонстрация 30 минут: кабинет, каскад каналов и расчёт, сколько вернёт ваша база.':'Консультация специалиста: разберём потери по воронке, RFM-сегменты и соберём новогоднюю акцию.';
+  $('#ctaB').textContent=nb?'Записаться на демонстрацию':'Получить консультацию';
+  $$('#roleT button').forEach(b=>b.classList.toggle('sel',b.dataset.r===r))};
+ $$('#roleT button').forEach(b=>b.onclick=()=>setRole(b.dataset.r));
+f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),er=$('#ferr');
   if(!d.phone.trim()&&!d.email.trim()){er.textContent='Укажите телефон или email, чтобы мы могли связаться.';return}
   if(d.email.trim()&&!/^\S+@\S+\.\S+$/.test(d.email.trim())){er.textContent='Проверьте email.';return}
   if(d.phone.trim()&&d.phone.replace(/\D/g,'').length<10){er.textContent='Проверьте телефон.';return}
   if(!d.agree){er.textContent='Нужно согласие на обработку данных.';return}
   er.textContent='';const q=new URLSearchParams(PW.location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>q.get(k)&&(utm[k]=q.get(k)));
-  const pl={form:'itogi_2026',segment:P.role==='nb'?'новичок':'клиент',name:d.name,phone:d.phone,email:d.email,mis:d.mis,interests:P.interests.join(', '),quiz_type:P.type||'',page:PW.location.href.split('?')[0],...utm};
+  const pl={form:'itogi_2026',segment:P.role==='nb'?'новичок':P.role==='cl'?'клиент':'не указан',name:d.name,phone:d.phone,email:d.email,mis:d.mis,interests:P.interests.join(', '),quiz_type:P.type||'',page:PW.location.href.split('?')[0],...utm};
   const lock=f.querySelector('button.btn');lock.disabled=true;
   const cm=['Итоги 2026 (интерактив, Журнал Заботы)','Сегмент: '+pl.segment,'Email: '+(pl.email||'-'),'МИС: '+(pl.mis||'-'),'Интересы: '+(pl.interests||'-'),'Тип (квиз): '+(pl.quiz_type||'-'),'Страница: '+pl.page].concat(Object.keys(utm).map(k=>k+': '+utm[k])).join('\n');
   if(PW.itogiSend){const ok=await new Promise(res=>PW.itogiSend({Name:pl.name||'Без имени',Phone:pl.phone||'',Comments:cm},res));if(!ok){lock.disabled=false;er.textContent='Не удалось отправить. Позвоните: 8 800 222-46-39.';return}}
@@ -648,17 +558,17 @@ const qs=new URLSearchParams(PW.location.search);
 function step(n){$$('#start .st').forEach((s,i)=>s.classList.toggle('on',i===n))}
 function renderInt(){const L=IN[P.role];$('#chips').innerHTML=L.map(x=>`<button class="chip" data-k="${x[0]}">${x[1]}</button>`).join('');
  $$('#chips .chip').forEach(c=>c.onclick=()=>{c.classList.toggle('sel');P.interests=$$('#chips .chip.sel').map(x=>x.dataset.k)})}
-function toName(){P.name=$('#nm').value.trim().slice(0,30);step(P.role?2:1)}
+function toName(){P.name=$('#nm').value.trim().slice(0,30);begin()}
 $('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')toName()});
 $('#n1').onclick=toName;$('#n0').onclick=()=>{$('#nm').value='';toName()};
-$$('#start [data-role]').forEach(b=>b.onclick=()=>{P.role=b.dataset.role;renderInt();step(2)});
-$('#back2').onclick=()=>step(1);
+
+
 function begin(){const m=$('#sndT').checked;$('#start').classList.add('hide');started=true;if(m)musicStart();build();
  let at=0;const tp=qs.get('topic');if(tp){const id={1:'t1',2:'m3',3:'ai',4:'m4',5:'t5'}[tp];if(id){if(!order.includes(id)){order.splice(order.length-3,0,id);build()}at=order.indexOf(id)}}
  go(at);requestAnimationFrame(tick)}
-$('#go').onclick=begin;
-if(qs.get('role')==='nb'||qs.get('role')==='cl'){P.role=qs.get('role');renderInt()}
-if(PW.location.hash==='#auto'){P.role=qs.get('role')||'cl';renderInt();$('#sndT').checked=false;begin()}
+
+if(qs.get('role')==='nb'||qs.get('role')==='cl'){P.role=qs.get('role')}
+if(PW.location.hash==='#auto'){P.role=qs.get('role')||'';$('#sndT').checked=false;begin()}
 
 (function(){
 const hero=document.getElementById('hero'),box=document.getElementById('gimg'),cv=document.getElementById('gsnow'),cx=cv.getContext('2d');
