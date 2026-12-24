@@ -167,8 +167,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .pills span{padding:9px 14px;border-radius:30px;background:rgba(240,88,42,.14);border:1px solid rgba(240,88,42,.45);font-size:14px;font-weight:600}
 .tq{font-size:clamp(32px,9.2vw,50px)}
+.hk{font-size:clamp(17px,4.6vw,20px);font-weight:600;font-style:italic;color:#FFB08E;margin:-4px 0 12px;line-height:1.3}
 .th-main::after{content:attr(data-th);position:absolute;right:4%;bottom:2%;font-size:min(70vw,48vh);font-weight:900;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;letter-spacing:-.06em}
 @media(min-width:900px){
+ .hk{font-size:clamp(22px,1.9vw,28px);margin:-6px 0 18px}
  #stage{width:100vw;box-shadow:none}
  .slide{--pad:max(48px,calc((100% - 1060px)/2));padding:104px var(--pad) 56px}
  #bars{left:var(--bp,max(24px,calc((100vw - 1060px)/2)));right:var(--bp,max(24px,calc((100vw - 1060px)/2)))}
@@ -415,22 +417,23 @@ t5:{d:9,g:['#E94B8A','#7A5CFF'],h:()=>`
 recap:{d:0,g:['#7A5CFF','#E94B8A'],tag:'recap',scroll:1,h:()=>`<div id="recap"></div>`},
 m1:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
  <div class="eb a" style="--i:0">Обновление Заботы</div>
- <div class="h2 tq a" style="--i:1">Три новые функции. <span class="gradA">Три боли клиники.</span></div>
+ <div class="h2 tq a" style="--i:1">В этом году многое изменилось. <span class="gradA">Забота — не исключение</span></div>
  <div class="tri a" style="--i:2">
   <div><small>Боль</small>Администратор не знает, кому позвонить в первую очередь<b>→ Кабинет «На сегодня»</b></div>
   <div><small>Боль</small>Акцию собирают днями: сегмент, тексты, каналы<b>→ ИИ-агент</b></div>
   <div><small>Боль</small>Рассылка шлёт одно сообщение всем, а пациенты теряются<b>→ Многошаговые воронки</b></div>
  </div>
- <p class="src a" style="--i:3">Ещё в обновлении: ИИ-куратор отвечает пациентам в каналах клиники и передаёт заявки администратору. Облачная версия 2.0, вебинар Заботы 16.12.2026.</p>`},
+ <p class="sub a" style="--i:3;font-size:16px">Три главные новинки облачной версии 2.0: у каждой своя боль клиники.</p>
+ <p class="src a" style="--i:4">Ещё в обновлении: ИИ-куратор отвечает пациентам в каналах клиники и передаёт заявки администратору. Облачная версия 2.0, вебинар Заботы 16.12.2026.</p>`},
 m3:{d:0,g:['#FFB347','#F0582A'],h:()=>`
  <div class="eb a" style="--i:0">Блокировки мессенджеров</div>
- <div class="h2 tq a" style="--i:1">WhatsApp заблокирован, MAX ограничивает. <span class="gradA">Одного канала мало.</span></div>
+ <div class="h2 tq a" style="--i:1">Были и блокировки мессенджеров. <span class="gradA">Как мы с ними справлялись</span></div>
  <div class="steps a" style="--i:2"><div class="step"><b class="gradA">~91%</b><small>доставляемость в каскаде каналов</small></div><div class="step"><b>~70%</b><small>сообщений уходит через бесплатные каналы</small></div></div>
  <p class="sub a" style="--i:3;font-size:16px">Дальше три слайда: сравнение каналов, каскад и бережная отправка.</p>
  <p class="src a" style="--i:4">Данные Заботы 2.0 по каскадной отправке.</p>`},
 m4:{d:0,g:['#F0582A','#FFB347'],h:()=>`
  <div class="eb a" style="--i:0">Налоги и закон</div>
- <div class="h2 tq a" style="--i:1">С 1 января 2027 года <span class="gradA">правила меняются</span></div>
+ <div class="h2 tq a" style="--i:1">Не обошлось и без законов. <span class="gradA">С 1 января 2027 всё меняется</span></div>
  <div class="steps a" style="--i:2"><div class="step"><b class="gradA">22%</b><small>общая ставка НДС</small></div><div class="step"><b>518,85 млн ₽</b><small>новый лимит дохода для УСН</small></div></div>
  <p class="sub a" style="--i:3;font-size:16px">Дальше три слайда: НДС и УСН, ИП и патент, мелочи, о которых забывают.</p>
  <p class="src a" style="--i:4">Справочная информация, сверьтесь с бухгалтером.</p>`},
@@ -483,7 +486,7 @@ function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function recapInit(){const el=$('#recap');if(!el)return;
  const skip=['intro','recap','quiz','res','cta'],items=[];
  order.forEach((id,k)=>{if(skip.includes(id)||(TH[id]&&!TH[id][1]))return;const s=slides[k],eb=s.querySelector('.eb'),h=s.querySelector('.h2');
-  const e=TH[id]?'Мысль '+TH[id][0]+' · '+(eb?eb.textContent:'').replace(/^Мысль \d из 5 · /,'').trim():(eb?eb.textContent:'').trim(),t=(h?h.textContent:'').replace(/\s+/g,' ').trim();
+  const e=(eb?eb.textContent:'').trim(),t=(h?h.textContent:'').replace(/\s+/g,' ').trim();
   const tt=id==='nums'?'3000+ клиник и 17,35 млн сообщений пациентам':t.replace(/([.!?»])(?=[А-ЯЁA-Z])/g,'$1 ');items.push({k,e:e||'Забота 2.0',t:tt.length>62?tt.slice(0,60)+'…':tt,g:S[id].g})});
  window.__recapItems=items;
  el.innerHTML=`<div class="eb a" style="--i:0">${P.name?esc(P.name)+', вот':'Вот'} ваши итоги</div>
@@ -519,12 +522,20 @@ function plan(){
  TH={};t.forEach((g,n)=>g.forEach((id,k)=>TH[id]=[n+1,k===0]));
  return ['intro','nums',...(nb?['platform']:[]),...t.flat(),...ex,'recap','quiz','res','cta']}
 let TH={};
+const TP=['Обновление Заботы','Окупаемость','Блокировки мессенджеров','Налоги и закон','Экономика и финансы'];
+const HK={t1:'Рынок рос, но кошелёк клиники этого не почувствовал',ui:'Во-первых, мы переделали кабинет под тех, кто работает в нём каждую смену',ai:'Во-вторых, научили Заботу собирать акции по одной фразе',funnel:'И в-третьих, рассылка научилась следить за каждым пациентом',
+ money:'Посмотрим, где именно теряются деньги',calc:'Прикинем, во сколько это обходится вашей клинике',scen:'Хорошая новость: каждую потерю можно закрыть',
+ t2:'Сначала посмотрим, какой канал достаёт каких пациентов',casc:'Мы выстроили каскад: бесплатное первым',safe:'И научили Заботу беречь ваш номер',
+ t4:'Для начала НДС и упрощёнка',tx2:'Дальше то, что касается ИП',tx3:'И мелочи, которые легко упустить',
+ t5:'Наконец, экономика: год закончился на высокой ставке',proof:'Но у тех, кто работает с базой, цифры другие',pract:'С чего мы советуем начать в январе',jrn:'И что почитать на каникулах'};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const slidesEl=$('#slides'),barsEl=$('#bars');
 let order=[],slides=[],bars=[],cur=-1,t0=0,paused=false,elapsed=0,started=false;
 function build(){order=plan();slidesEl.innerHTML='';barsEl.innerHTML='';
- order.forEach(id=>{const d=document.createElement('section');d.className='slide'+(S[id].scroll?' scroll':'');d.innerHTML=S[id].h();if(TH[id]){const e=d.querySelector('.eb');if(e){e.innerHTML='Мысль '+TH[id][0]+' из 5 · '+e.innerHTML.replace(/^Тема \d · /,'')}d.classList.add(TH[id][1]?'th-main':'th-sup');d.dataset.th=TH[id][0]}slidesEl.appendChild(d);barsEl.insertAdjacentHTML('beforeend','<i><b></b></i>')});
+ order.forEach(id=>{const d=document.createElement('section');d.className='slide'+(S[id].scroll?' scroll':'');d.innerHTML=S[id].h();if(TH[id]){const e=d.querySelector('.eb'),n=TH[id][0],tp=TP[n-1];if(e){const own=e.textContent.replace(/^Тема \d · /,'').trim();e.textContent=TH[id][1]||own===tp?tp:tp+' · '+own}
+  if(HK[id]&&e){e.insertAdjacentHTML('afterend','<p class="hk a" style="--i:0">'+HK[id]+'</p>')}
+  d.classList.add(TH[id][1]?'th-main':'th-sup');d.dataset.th=n}slidesEl.appendChild(d);barsEl.insertAdjacentHTML('beforeend','<i><b></b></i>')});
  slides=$$('.slide');bars=$$('#bars i b')}
 function count(el){const n=parseFloat(el.dataset.n),d=+el.dataset.d||0,s=el.dataset.s||'',st=performance.now();(function f(now){const p=Math.min(1,(now-st)/1600),e=1-Math.pow(1-p,3);el.textContent=(n*e).toFixed(d).replace('.',',')+(p<1?'':s);if(p<1)requestAnimationFrame(f)})(st)}
 function go(i){if(i<0)i=0;if(i>=order.length)i=order.length-1;
