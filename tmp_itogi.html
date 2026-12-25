@@ -74,6 +74,31 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .fc.o{background:rgba(240,88,42,.14);border-color:rgba(240,88,42,.5)}
 .fc .more{display:none;font-size:13px;color:#e5e5ea;margin-top:6px}
 .fc.o .more{display:block}
+
+.carw{position:relative;margin-top:6px}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.cd{flex:0 0 min(72%,250px);scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;min-height:210px;padding:18px 16px 16px;border-radius:22px;border:0;color:#fff;font:700 17px/1.25 Inter,sans-serif;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cd:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.cd>*{position:relative}
+.cd i{font-style:normal;font-size:46px;font-weight:900;line-height:1;opacity:.45}
+.cd small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.cd span{flex:1}
+.cd em{font-style:normal;font-size:12px;font-weight:700;opacity:.85}
+.cav{display:none}
+.cf{margin-top:18px;padding:18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.fq{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.cf .opt{margin-top:9px;padding:14px 16px;font-size:15px}
+.cf .qn{margin-bottom:6px}
+.bk{margin-top:8px;background:none;border:0;color:var(--mut);font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 0}
+.slide.on .car,.slide.on .cd,.slide.on .cav{pointer-events:auto}
+@media(min-width:900px){
+ .cd{flex-basis:260px;min-height:240px}
+ .cav{display:flex;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:28px;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+ .cav.l{left:-18px}.cav.r{right:-18px}
+ .cf{padding:26px 30px}.fq{font-size:28px}.cf .opt{font-size:17px;padding:16px 20px}
+ .cf .fm{grid-template-columns:1fr 1fr}.cf .fm .chk,.cf .fm .err,.cf .fm .btn{grid-column:1/-1}
+}
 /* quiz */
 .opt{display:block;width:100%;text-align:left;margin-top:10px;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:#fff;font:600 16px/1.3 Inter;cursor:pointer;transition:all .2s}
 .opt:active,.opt.sel{background:rgba(240,88,42,.2);border-color:var(--acc)}
@@ -309,14 +334,19 @@ scen:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
 m3:{d:0,g:['#FFB347','#F0582A'],h:()=>`
  <div class="eb a" style="--i:0">x</div>
  <div class="h2 tq a" style="--i:1">Были и блокировки мессенджеров. <span class="gradA">Как мы с ними справлялись</span></div>
- <p class="cap a" style="--i:2">WhatsApp в России заблокирован, а MAX блокирует номера по жалобам.</p>
- <p class="src a" style="--i:3"><a href="https://www.nbcnews.com/world/russia/russia-whatsapp-blocked-max-telegram-putin-war-ukraine-rcna258705" target="_blank">NBC News</a>, <a href="https://www.bfm.ru/news/591169" target="_blank">BFM</a>.</p>`},
+ <p class="cap a" style="--i:2">WhatsApp заблокирован, Telegram с февраля ограничивают, а MAX блокирует номера по жалобам.</p>`},
+wa:{d:0,g:['#FFB347','#E94B8A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Первым заблокировали <span class="gradA">WhatsApp</span></div>
+ <div class="bigfact sm gradA a" style="--i:2">100 млн+</div>
+ <p class="cap a" style="--i:3">человек в России пользовались WhatsApp, по данным самого мессенджера. В 2026 году он перестал работать без VPN.</p>
+ <p class="src a" style="--i:4"><a href="https://www.nbcnews.com/world/russia/russia-whatsapp-blocked-max-telegram-putin-war-ukraine-rcna258705" target="_blank">NBC News</a>.</p>`},
 t2:{d:0,g:['#FFB347','#F0582A'],tag:'chart',h:()=>`
  <div class="eb a" style="--i:0">x</div>
- <div class="h2 tq a" style="--i:1">Сначала поняли, <span class="gradA">кого достаёт какой канал</span></div>
+ <div class="h2 tq a" style="--i:1">Потом посмотрели, <span class="gradA">какие каналы доходят до пациента</span></div>
  <div class="ch a" style="--i:2">${[['Email',98],['Telegram-бот',90],['MAX',85.3],['SMS',83],['Telegram',76.8],['Звонобот',69.6],['WhatsApp',37.1]].map(x=>`<div class="r"><span>${x[0]}</span><div class="t"><b data-w="${x[1]}" ${x[0]==='WhatsApp'?'style="background:linear-gradient(90deg,#8e8e93,#636366)"':''}></b></div><span class="v">${Math.round(x[1])}%</span></div>`).join('')}</div>
- <p class="cap a" style="--i:3">Один канал достаёт 31% пациентов, четыре вместе — 82%.</p>
- <p class="src a" style="--i:4">Доставка внутри канала среди тех, у кого он есть. <a href="${GJ}kaskadnye-otpravki${UTM}" target="_blank">Исследование Заботы</a>, 17,35 млн сообщений.</p>`},
+ <p class="cap a" style="--i:3">Доля доставленных сообщений в каждом канале в 2026 году.</p>
+ <p class="src a" style="--i:4">Считали среди пациентов, у которых канал подключён. <a href="${GJ}kaskadnye-otpravki${UTM}" target="_blank">Исследование Заботы</a>, 17,35 млн сообщений.</p>`},
 casc:{d:0,g:['#FFB347','#F0582A'],tag:'mock',h:()=>`
  <div class="eb a" style="--i:0">x</div>
  <div class="h2 tq a" style="--i:1">Потом выстроили каскад: <span class="gradA">сначала бесплатное, потом платное</span></div>
@@ -409,23 +439,71 @@ cta:{d:0,g:['#E94B8A','#F0582A'],tag:'cta',scroll:1,h:()=>{const nb=P.role!=='cl
  <div class="row a" style="--i:4"><button class="btn g" style="height:44px;font-size:14px" id="shr">Поделиться</button><a class="btn g" style="height:44px;font-size:14px" target="_blank" href="https://zabota.tech/guide${UTM}">Журнал Заботы</a></div>
  <p class="sub a" style="--i:5;font-size:13px">С наступающим! Забота 2.0 желает клиникам загруженных расписаний в 2027 году 🎄</p>`}}
 };
+
+// no hanging prepositions
+const NBW='а|б|в|ж|и|к|о|с|у|я|бы|во|да|до|ее|её|за|из|ко|ли|на|не|ни|но|об|от|по|со|то|без|для|или|над|под|при|про|как|что|мы|вы|их|он|она|они|его|же|ещё|уже|все|нет|это';
+const NBR=new RegExp('(^|[\\s(«"\u00a0])('+NBW+')[ \\t\\n]+(?=[^\\s])','giu');
+function nbFix(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const L=[];while(w.nextNode())L.push(w.currentNode);
+ L.forEach(n=>{let v=n.nodeValue,o=v;for(let z=0,pv;z<6&&pv!==v;z++){pv=v;v=v.replace(NBR,'$1$2\u00a0')}v=v.replace(/(\S)\s+—/g,'$1\u00a0—');
+  if(n.nextSibling&&new RegExp('(^|\\s)(?:'+NBW+')\\s$','i').test(v))v=v.replace(/\s$/,'\u00a0');
+  if(v!==o)n.nodeValue=v})}
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function recapInit(){const el=$('#recap');if(!el)return;
- const skip=['recap','quiz','res','cta'],items=[];
+function recapInit(){const el=$('#recap');if(!el||el._b)return;el._b=1;
+ const skip=['recap'],items=[];
  order.forEach((id,k)=>{if(skip.includes(id)||(TH[id]&&!TH[id][1]))return;const s=slides[k],eb=s.querySelector('.eb'),h=s.querySelector('.h2');
-  const e=TH[id]?TP[TH[id][0]-1]:(eb?eb.textContent:'').trim(),t=(h?h.textContent:'').replace(/\s+/g,' ').trim();
-  const tt=id==='intro'?'Забота — не исключение':id==='nums'?'3000+ клиник и 17,35 млн сообщений пациентам':t.replace(/([.!?»])(?=[А-ЯЁA-Z])/g,'$1 ');items.push({k,e:e||'Забота 2.0',t:tt.length>62?tt.slice(0,60)+'…':tt,g:S[id].g})});
+  const e=TH[id]?TP[TH[id][0]-1]:(eb?eb.textContent:'').trim(),t=(h?h.textContent:'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+  const tt=id==='intro'?'Забота — не исключение':t.replace(/([.!?»])(?=[А-ЯЁA-Z])/g,'$1 ');items.push({k,e:e||'Забота 2.0',t:tt.length>90?tt.slice(0,88)+'…':tt,g:S[id].g})});
  window.__recapItems=items;
- el.innerHTML=`<div class="eb a" style="--i:0">${P.name?esc(P.name)+', вот':'Вот'} ваши итоги</div>
- <div class="rc a" style="--i:1">${items.map(x=>`<button class="rb" data-k="${x.k}" style="--c1:${x.g[0]};--c2:${x.g[1]}"><small>${esc(x.e)}</small><span>${esc(x.t)}</span></button>`).join('')}</div>
+ const nm=P.name?esc(P.name)+', вот':'Вот';
+ el.innerHTML=`<div class="eb a" style="--i:0">${nm} ваши итоги</div>
+ <div class="carw a" style="--i:1"><div class="car" id="car">${items.map((x,n)=>`<button class="cd" data-k="${x.k}" style="--c1:${x.g[0]};--c2:${x.g[1]}"><i>${n+1}</i><small>${esc(x.e)}</small><span>${esc(x.t)}</span><em>Смотреть</em></button>`).join('')}</div><button class="cav l" id="carL" aria-label="Назад">‹</button><button class="cav r" id="carR" aria-label="Вперёд">›</button></div>
  <div class="rs a" style="--i:2"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
   <p>Поделитесь итогами с друзьями и коллегами или сохраните их себе.</p>
   <div class="row" style="margin-top:0"><button class="btn" style="height:44px;font-size:14px" id="rcShare">Поделиться</button><button class="btn g" style="height:44px;font-size:14px" id="rcSave">Сохранить картинкой</button></div></div>
- <button class="btn a" style="--i:3;margin-top:22px;align-self:flex-start" id="rcGo">Дальше</button>`;
- el.querySelectorAll('.rb').forEach(b=>b.onclick=()=>go(+b.dataset.k));
- $('#rcGo').onclick=()=>next();
+ <div class="cf a" style="--i:3" id="cform"></div>`;
+ const car=$('#car'),stp=()=>Math.min(car.clientWidth*.8,520);
+ $('#carL').onclick=()=>car.scrollBy({left:-stp(),behavior:'smooth'});$('#carR').onclick=()=>car.scrollBy({left:stp(),behavior:'smooth'});
+ el.querySelectorAll('.cd').forEach(b=>b.onclick=()=>go(+b.dataset.k));
  $('#rcShare').onclick=e=>{const u=location.href.split('?')[0],t='Итоги 2026 для клиник: интерактив от Заботы 2.0';if(navigator.share)navigator.share({title:'Итоги 2026',text:t,url:u}).catch(()=>{});else{try{navigator.clipboard.writeText(t+' '+u).catch(()=>{})}catch(x){}e.target.textContent='Ссылка скопирована'}};
- $('#rcSave').onclick=()=>recapSave()}
+ $('#rcSave').onclick=()=>recapSave();
+ formInit()}
+const FQ=[['Вы уже работаете с Заботой?',['Только знакомлюсь с Заботой','Уже работаем с Заботой']],
+['Как вы узнаёте, что пациент не придёт?',['В день приёма, когда кресло пустует','Администратор обзванивает вручную','Автоматические напоминания по каскаду каналов']],
+['Главная задача на 2027 год?',['Вложиться в рекламу','Вернуть пациентов из своей базы','Автоматизировать рутину и подключить ИИ']]];
+let fa=[];
+function formInit(){fa=[];fstep(0)}
+function fstep(i){const el=$('#cform');
+ if(i>=FQ.length){fcontacts(el);return}
+ const q=FQ[i];
+ el.innerHTML=`<div class="eb" style="margin-bottom:8px">Обсудим ваши итоги на консультации</div><div class="qn">Вопрос ${i+1} из ${FQ.length}</div><div class="fq">${q[0]}</div>`+q[1].map((o,k)=>`<button type="button" class="opt" data-k="${k}">${o}</button>`).join('');
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.add('sel');const k=+b.dataset.k;fa.push(q[1][k]);if(i===0)P.role=k?'cl':'nb';setTimeout(()=>fstep(i+1),300)})}
+function fcontacts(el){const nb=P.role!=='cl';
+ el.innerHTML=`<div class="eb" style="margin-bottom:8px">Остался последний шаг</div><div class="fq">${nb?'Покажем Заботу на ваших задачах':'Разберём вашу базу пациентов'}</div>
+ <p class="sub" style="font-size:15px;margin:6px 0 0">${nb?'Демонстрация 30 минут: кабинет и расчёт, сколько вернёт ваша база.':'Консультация специалиста: разберём потери, RFM-сегменты и соберём акцию.'}</p>
+ <form class="fm" id="frm" novalidate>
+  <input class="in" name="name" placeholder="Имя" autocomplete="given-name" value="${esc(P.name)}">
+  <input class="in" name="phone" placeholder="Телефон" type="tel" autocomplete="tel">
+  <input class="in" name="email" placeholder="Email" type="email" autocomplete="email">
+  <input class="in" name="mis" placeholder="Какая МИС (по желанию)" value="${esc(P.mis||'')}">
+  <label class="chk"><input type="checkbox" name="agree"><span>Согласен на <a href="https://zabota.tech/personal" target="_blank">обработку персональных данных</a> и с <a href="https://zabota.tech/privacypolicy" target="_blank">политикой</a>. Нужен телефон или email.</span></label>
+  <div class="err" id="ferr"></div>
+  <button class="btn" id="ctaB" type="submit">${nb?'Записаться на демонстрацию':'Получить консультацию'}</button>
+ </form><button type="button" class="bk" id="fbk">‹ Изменить ответы</button>`;
+ $('#fbk').onclick=formInit;
+ const f=$('#frm');
+ f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),er=$('#ferr');
+  if(!d.phone.trim()&&!d.email.trim()){er.textContent='Укажите телефон или email, чтобы мы могли связаться.';return}
+  if(d.email.trim()&&!/^\S+@\S+\.\S+$/.test(d.email.trim())){er.textContent='Проверьте email.';return}
+  if(d.phone.trim()&&d.phone.replace(/\D/g,'').length<10){er.textContent='Проверьте телефон.';return}
+  if(!d.agree){er.textContent='Нужно согласие на обработку данных.';return}
+  er.textContent='';const q=new URLSearchParams(PW.location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>q.get(k)&&(utm[k]=q.get(k)));
+  const pl={segment:P.role==='nb'?'новичок':P.role==='cl'?'клиент':'не указан',name:d.name,phone:d.phone,email:d.email,mis:d.mis,page:PW.location.href.split('?')[0]};
+  const lock=f.querySelector('button.btn');lock.disabled=true;
+  const cm=['Итоги 2026 (интерактив, Журнал Заботы)','Сегмент: '+pl.segment,'Email: '+(d.email||'-'),'МИС: '+(d.mis||'-'),'Ответы: '+fa.map((x,k)=>(k+1)+') '+x).join('; '),'Интересы: '+((P.interests||[]).join(', ')||'-'),'Страница: '+pl.page].concat(Object.keys(utm).map(k=>k+': '+utm[k])).join('\n');
+  if(PW.itogiSend){const ok=await new Promise(res=>PW.itogiSend({Name:pl.name||'Без имени',Phone:pl.phone||'',Comments:cm},res));if(!ok){lock.disabled=false;er.textContent='Не удалось отправить. Позвоните: 8 800 222-46-39.';return}}
+  else{location.href='mailto:info@zabota.tech?subject='+encodeURIComponent('Заявка с «Итогов 2026»')+'&body='+encodeURIComponent(cm)}
+  try{(PW.ym||window.ym)(53776768,'reachGoal','itogi2026_lead')}catch(_){}
+  el.innerHTML=`<div class="ok2">${P.name?esc(P.name)+', спасибо':'Спасибо'}! Заявка принята. Мы свяжемся с вами и подготовимся к разговору. С наступающим! 🎄</div>`;confetti()}}
 function recapSave(){const it=window.__recapItems||[],W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1a0b06');g.addColorStop(1,'#050202');x.fillStyle=g;x.fillRect(0,0,W,H);
  const FN='Inter,-apple-system,Segoe UI,Arial,sans-serif';
@@ -443,15 +521,15 @@ function recapSave(){const it=window.__recapItems||[],W=1080,H=1920,c=document.c
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='itogi-2026-zabota.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')}
 
 function plan(){
- const t=[['t1','mat','once','scen'],['intro','upd','tools','earned'],['m3','t2','casc','safe'],['m4','t4','tx2','tx3'],['t5','stavka','proof','jrn']];
+ const t=[['t1','mat','once','scen'],['intro','upd','tools'],['m3','wa','t2','safe'],['m4','t4','tx2','tx3'],['t5','stavka','proof','jrn']];
  TH={};t.forEach((g,n)=>g.forEach((id,k)=>TH[id]=[n+1,k===0]));
- return [...t.flat(),'recap','quiz','res','cta']}
+ return [...t.flat(),'recap']}
 let TH={};
 const TP=['Окупаемость','Обновление Заботы','Блокировки мессенджеров','Налоги и закон','Экономика и финансы'];
 const HK={};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const slidesEl=$('#slides'),barsEl=$('#bars');
+const slidesEl=$('#slides'),barsEl=$('#bars');new MutationObserver(()=>{if(!window.__nbT)window.__nbT=setTimeout(()=>{window.__nbT=0;nbFix(slidesEl)},30)}).observe(slidesEl,{childList:true,subtree:true});
 let order=[],slides=[],bars=[],cur=-1,t0=0,paused=false,elapsed=0,started=false;
 function build(){order=plan();slidesEl.innerHTML='';barsEl.innerHTML='';
  order.forEach(id=>{const d=document.createElement('section');d.className='slide'+(S[id].scroll?' scroll':'');d.innerHTML=S[id].h();if(TH[id]){const e=d.querySelector('.eb'),n=TH[id][0],tp=TP[n-1];if(e){const own=e.textContent.replace(/^Тема \d · /,'').trim();e.textContent=tp}
@@ -479,7 +557,7 @@ const prev=()=>go(cur-1);
 $('#next').onclick=next;$('#prev').onclick=prev;
 addEventListener('keydown',e=>{if(!started||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'||e.key===' ')next();if(e.key==='ArrowLeft')prev()});
 $('#nav').addEventListener('pointerdown',()=>paused=true);addEventListener('pointerup',()=>paused=false);
-let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(!started)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70){dx<0?next():prev()}},{passive:true});
+let tx=0;let tIn=false;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;tIn=!!(e.target.closest&&e.target.closest('.car,input,form'))},{passive:true});addEventListener('touchend',e=>{if(!started||tIn)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70){dx<0?next():prev()}},{passive:true});
 document.addEventListener('visibilitychange',()=>paused=document.hidden);
 document.addEventListener('click',e=>{const f=e.target.closest('.fc');if(f&&f.querySelector('.more'))f.classList.toggle('o')});
 // calculator
