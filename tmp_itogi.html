@@ -193,7 +193,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .stp{list-style:none;padding:0;margin:12px 0 14px;display:grid;gap:8px;counter-reset:s}.stp li{display:flex;gap:10px;align-items:center;color:#fff;font-size:14px;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px}.stp a{color:#fff;text-decoration:underline}.stp b{flex:0 0 26px;height:26px;border-radius:50%;background:#fff;color:#c93a12;display:flex;align-items:center;justify-content:center}
 @media(min-width:900px){.dwh .cft{font-size:44px}.pzs{grid-template-columns:repeat(3,1fr);gap:16px}.pc{flex-direction:column;align-items:stretch;padding:14px}.pi{flex:none;height:190px}.pt b{font-size:22px}.pt span{font-size:14px}.stp{grid-template-columns:repeat(3,1fr)}.cdr div{min-width:92px;padding:12px}.cdr b{font-size:46px}}
 @media(min-width:1000px){.dw{display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:"t f" "b f";grid-template-rows:auto 1fr;gap:0 28px;align-items:start}#dwtop{grid-area:t}#cform{grid-area:f;margin-top:0}#dwbot{grid-area:b;margin-top:14px}.pzs{grid-template-columns:repeat(3,1fr)}.pi{height:130px}.dwh .cft{font-size:36px}.cdr b{font-size:38px}}
-.dw #cform{margin-top:14px}.dw .cf:before{display:none}.fh{font-size:26px;font-weight:900;line-height:1.1;letter-spacing:-.02em}.fqq{font-weight:800;font-size:15px;line-height:1.25;margin:18px 0 8px}.ops{display:grid;gap:6px}.cf .ops .opt{margin-top:0;padding:11px 14px;font-size:14px;text-align:left}.rlf{display:inline-block;margin-top:14px;color:#fff}.dw .cf .fm{margin-top:0}.cdn{margin-top:16px}.dw .cfh{padding-right:0}
+.dw #cform{margin-top:14px}.dw .cf:before{display:none}.fh+.sub{margin-bottom:14px!important}.fh{font-size:26px;font-weight:900;line-height:1.1;letter-spacing:-.02em}.fqq{font-weight:800;font-size:15px;line-height:1.25;margin:18px 0 8px}.ops{display:grid;gap:6px}.cf .ops .opt{margin-top:0;padding:11px 14px;font-size:14px;text-align:left}.rlf{display:inline-block;margin-top:14px;color:#fff}.dw .cf .fm{margin-top:0}.cdn{margin-top:16px}.dw .cfh{padding-right:0}
 @media(prefers-reduced-motion:reduce){.pc{animation:none}}
 .cd{min-height:128px!important;gap:5px!important;padding-top:12px!important;padding-bottom:12px!important}.cd span{font-size:14px;font-weight:600;line-height:1.25}.car{padding-bottom:6px}.rs{flex-direction:row!important;flex-wrap:wrap;align-items:center;padding:10px 14px!important;margin-top:28px!important;gap:10px!important}.rs p{margin:0!important;font-size:14px;flex:1 1 220px}.rs .row{margin:0!important}.rs svg{display:none}.dw{margin-top:52px}
 @media(max-width:520px){.cd i{font-size:30px}.cd{min-height:118px!important}}
@@ -615,9 +615,8 @@ const FQ=[['Вы уже работаете с Заботой?',['Только з
 let fa=[];
 function formInit(){fa=[];const el=$('#cform');if(!el)return;
  el.innerHTML=`<div class="fh">${LATE?"Получите скидку":"Участвуйте в розыгрыше!"}</div>
- <p class="sub" style="font-size:14px;margin:6px 0 0">${LATE?"Оставьте контакты, и мы свяжемся с вами по скидке.":"Ответьте на три вопроса, выбрав вариант, и впишите контакты. Результат розыгрыша сообщим."}</p>
- ${FQ.map((q,i)=>`<div class="fqq">${i+1}. ${q[0]}</div><div class="ops" data-q="${i}">${q[1].map((o,k)=>`<button type="button" class="opt" data-k="${k}">${o}</button>`).join('')}</div>`).join('')}
- <div class="fqq">Ваши контакты</div>
+ <p class="sub" style="font-size:14px;margin:6px 0 0">${LATE?"Оставьте контакты, и мы свяжемся с вами по скидке.":"Оставьте контакты, и мы сообщим результат розыгрыша."}</p>
+
  <form class="fm" id="frm" novalidate>
   <input class="in" name="name" placeholder="Имя" autocomplete="given-name" value="${esc(P.name)}">
   <input class="in" name="phone" placeholder="Телефон" type="tel" autocomplete="tel">
@@ -628,7 +627,6 @@ function formInit(){fa=[];const el=$('#cform');if(!el)return;
   <div class="err" id="ferr"></div>
   <button class="btn" id="ctaB" type="submit">${LATE?"Получить скидку":"Участвовать в розыгрыше"}</button>
  </form>${LATE?'':'<a class="rl rlf" href="#">Правила розыгрыша</a>'}<p class="cfx">Забота 2.0 — система управления повторными визитами. Забота, к которой возвращаются ♥</p>`;
- el.querySelectorAll('.ops').forEach(g=>g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const qi=+g.dataset.q,k=+b.dataset.k;g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');fa[qi]=FQ[qi][1][k];if(qi===0)P.role=k?'cl':'nb'}));
  const f=$('#frm');
  f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),er=$('#ferr');
   if(!d.phone.trim()&&!d.email.trim()){er.textContent='Укажите телефон или email, чтобы мы могли связаться.';return}
@@ -638,7 +636,7 @@ function formInit(){fa=[];const el=$('#cform');if(!el)return;
   er.textContent='';const q=new URLSearchParams(PW.location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>q.get(k)&&(utm[k]=q.get(k)));
   const pl={segment:P.role==='nb'?'новичок':P.role==='cl'?'клиент':'не указан',name:d.name,phone:d.phone,email:d.email,mis:d.mis,page:PW.location.href.split('?')[0]};
   const lock=f.querySelector('button.btn');lock.disabled=true;
-  const cm=['Итоги 2026 (интерактив, Журнал Заботы)',(LATE?'Запрос: СКИДКА 20/30% до 15.01.2027 (заявка после розыгрыша «Итоги 2026», в розыгрыше не участвует)':'Запрос: УЧАСТИЕ В РОЗЫГРЫШЕ «Итоги 2026» (заявка до 30.12.2026 18:00 МСК, розыгрыш 30.12 в 20:00 МСК; скидка 20/30% до 15.01.2027)'),'Сегмент: '+pl.segment,'Реклама: '+(d.ads?'согласен на рассылки':'нет'),'Email: '+(d.email||'-'),'МИС: '+(d.mis||'-'),'Ответы: '+FQ.map((q,k)=>(k+1)+') '+(fa[k]||'-')).join('; '),'Интересы: '+((P.interests||[]).join(', ')||'-'),'Страница: '+pl.page].concat(Object.keys(utm).map(k=>k+': '+utm[k])).join('\n');
+  const cm=['Итоги 2026 (интерактив, Журнал Заботы)',(LATE?'Запрос: СКИДКА 20/30% до 15.01.2027 (заявка после розыгрыша «Итоги 2026», в розыгрыше не участвует)':'Запрос: УЧАСТИЕ В РОЗЫГРЫШЕ «Итоги 2026» (заявка до 30.12.2026 18:00 МСК, розыгрыш 30.12 в 20:00 МСК; скидка 20/30% до 15.01.2027)'),'Сегмент: '+pl.segment,'Реклама: '+(d.ads?'согласен на рассылки':'нет'),'Email: '+(d.email||'-'),'МИС: '+(d.mis||'-'),'Интересы: '+((P.interests||[]).join(', ')||'-'),'Страница: '+pl.page].concat(Object.keys(utm).map(k=>k+': '+utm[k])).join('\n');
   let ok=false;if(PW.itogiSend){try{ok=await new Promise(res=>PW.itogiSend({Name:pl.name||'Без имени',Phone:pl.phone||'',Comments:cm},res))}catch(_){ok=false}}
   if(!ok){lock.disabled=false;er.textContent='Не удалось отправить заявку. Нажмите кнопку ещё раз или позвоните: 8 800 222-46-39.';return}
   try{(PW.ym||window.ym)(53776768,'reachGoal','itogi2026_lead')}catch(_){}
