@@ -454,7 +454,7 @@ jr:{d:0,g:['#7A5CFF','#F0582A'],h:()=>`
  <div class="eb a" style="--i:0">x</div>
  <div class="h2 tq a" style="--i:1">С сентября мы запустили <span class="gradA">Журнал Заботы</span> и провели 5 эфиров</div>
  <div class="steps a" style="--i:2"><div class="step"><b class="gradA">19</b><small>статей на сайте</small></div><div class="step"><b>5</b><small>прямых эфиров</small></div></div>
- <p class="cap a" style="--i:3">В эфирах разбирали клиники по цифрам: план роста с 12 до 30 млн ₽ в месяц, потери и рост в 2 раза в клинике из Казани, почему пациенты уходят к конкурентам.</p>
+ <p class="cap a" style="--i:3">Помогали собственникам найти путь к развитию клиники.</p>
  <div class="row a" style="--i:4"><a class="btn" target="_blank" href="https://zabota.tech/guide${UTM}">Журнал Заботы</a><a class="btn g" target="_blank" href="https://www.youtube.com/@zabota2.0">YouTube-канал Заботы</a></div>
  <p class="src a" style="--i:5">Статьи посчитаны на сайте 25.12.2026: все материалы Журнала без экзаменов и видео.</p>`},
 tools:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
@@ -535,11 +535,11 @@ function formInit(){fa=[];fstep(0)}
 function fstep(i){const el=$('#cform');
  if(i>=FQ.length){fcontacts(el);return}
  const q=FQ[i];
- el.innerHTML=`<div class="cfh"><span class="tag">🎁 Подарок к Новому году</span><div class="cft">Консультация специалиста Заботы</div><p>Разберём вашу клинику и составим план на 2027 год.</p></div><div class="qn">Вопрос ${i+1} из ${FQ.length}</div><div class="fq">${q[0]}</div>`+q[1].map((o,k)=>`<button type="button" class="opt" data-k="${k}">${o}</button>`).join('');
+ el.innerHTML=`<div class="cfh"><span class="tag">🎄 Бесплатно</span><div class="cft">Бесплатная демонстрация Заботы</div><p>Покажем возможности и определим, чем сервис будет полезен под задачи вашей клиники.</p></div><div class="qn">Вопрос ${i+1} из ${FQ.length}</div><div class="fq">${q[0]}</div>`+q[1].map((o,k)=>`<button type="button" class="opt" data-k="${k}">${o}</button>`).join('');
  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.add('sel');const k=+b.dataset.k;fa.push(q[1][k]);if(i===0)P.role=k?'cl':'nb';setTimeout(()=>fstep(i+1),300)})}
 function fcontacts(el){const nb=P.role!=='cl';
- el.innerHTML=`<div class="cfh"><span class="tag">🎁 Подарок к Новому году</span><div class="cft">Консультация специалиста Заботы</div><p>Разберём вашу клинику и составим план на 2027 год.</p></div><div class="qn">Последний шаг</div><div class="fq">${nb?'Покажем Заботу на ваших задачах':'Разберём вашу базу пациентов'}</div>
- <p class="sub" style="font-size:15px;margin:6px 0 0">${nb?'Демонстрация 30 минут: кабинет и расчёт, сколько вернёт ваша база.':'Консультация специалиста: разберём потери, RFM-сегменты и соберём акцию.'}</p>
+ el.innerHTML=`<div class="cfh"><span class="tag">🎄 Бесплатно</span><div class="cft">Бесплатная демонстрация Заботы</div><p>Покажем возможности и определим, чем сервис будет полезен под задачи вашей клиники.</p></div><div class="qn">Последний шаг</div><div class="fq">${nb?'Покажем Забота 2.0 на ваших задачах':'Покажем новые возможности на ваших задачах'}</div>
+ <p class="sub" style="font-size:15px;margin:6px 0 0">Оставьте контакты, и мы свяжемся, чтобы договориться о времени.</p>
  <form class="fm" id="frm" novalidate>
   <input class="in" name="name" placeholder="Имя" autocomplete="given-name" value="${esc(P.name)}">
   <input class="in" name="phone" placeholder="Телефон" type="tel" autocomplete="tel">
@@ -547,7 +547,7 @@ function fcontacts(el){const nb=P.role!=='cl';
   <input class="in" name="mis" placeholder="Какая МИС (по желанию)" value="${esc(P.mis||'')}">
   <label class="chk"><input type="checkbox" name="agree"><span>Согласен на <a href="https://zabota.tech/personal" target="_blank">обработку персональных данных</a> и с <a href="https://zabota.tech/privacypolicy" target="_blank">политикой</a>. Нужен телефон или email.</span></label>
   <div class="err" id="ferr"></div>
-  <button class="btn" id="ctaB" type="submit">${nb?'Записаться на демонстрацию':'Получить консультацию'}</button>
+  <button class="btn" id="ctaB" type="submit">Записаться на демонстрацию</button>
  </form><button type="button" class="bk" id="fbk">‹ Изменить ответы</button>`;
  $('#fbk').onclick=formInit;
  const f=$('#frm');
@@ -559,7 +559,7 @@ function fcontacts(el){const nb=P.role!=='cl';
   er.textContent='';const q=new URLSearchParams(PW.location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>q.get(k)&&(utm[k]=q.get(k)));
   const pl={segment:P.role==='nb'?'новичок':P.role==='cl'?'клиент':'не указан',name:d.name,phone:d.phone,email:d.email,mis:d.mis,page:PW.location.href.split('?')[0]};
   const lock=f.querySelector('button.btn');lock.disabled=true;
-  const cm=['Итоги 2026 (интерактив, Журнал Заботы)','Сегмент: '+pl.segment,'Email: '+(d.email||'-'),'МИС: '+(d.mis||'-'),'Ответы: '+fa.map((x,k)=>(k+1)+') '+x).join('; '),'Интересы: '+((P.interests||[]).join(', ')||'-'),'Страница: '+pl.page].concat(Object.keys(utm).map(k=>k+': '+utm[k])).join('\n');
+  const cm=['Итоги 2026 (интерактив, Журнал Заботы)','Запрос: бесплатная демонстрация','Сегмент: '+pl.segment,'Email: '+(d.email||'-'),'МИС: '+(d.mis||'-'),'Ответы: '+fa.map((x,k)=>(k+1)+') '+x).join('; '),'Интересы: '+((P.interests||[]).join(', ')||'-'),'Страница: '+pl.page].concat(Object.keys(utm).map(k=>k+': '+utm[k])).join('\n');
   if(PW.itogiSend){const ok=await new Promise(res=>PW.itogiSend({Name:pl.name||'Без имени',Phone:pl.phone||'',Comments:cm},res));if(!ok){lock.disabled=false;er.textContent='Не удалось отправить. Позвоните: 8 800 222-46-39.';return}}
   else{location.href='mailto:info@zabota.tech?subject='+encodeURIComponent('Заявка с «Итогов 2026»')+'&body='+encodeURIComponent(cm)}
   try{(PW.ym||window.ym)(53776768,'reachGoal','itogi2026_lead')}catch(_){}
@@ -669,7 +669,7 @@ f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(
   er.textContent='';const q=new URLSearchParams(PW.location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>q.get(k)&&(utm[k]=q.get(k)));
   const pl={form:'itogi_2026',segment:P.role==='nb'?'новичок':P.role==='cl'?'клиент':'не указан',name:d.name,phone:d.phone,email:d.email,mis:d.mis,interests:P.interests.join(', '),quiz_type:P.type||'',page:PW.location.href.split('?')[0],...utm};
   const lock=f.querySelector('button.btn');lock.disabled=true;
-  const cm=['Итоги 2026 (интерактив, Журнал Заботы)','Сегмент: '+pl.segment,'Email: '+(pl.email||'-'),'МИС: '+(pl.mis||'-'),'Интересы: '+(pl.interests||'-'),'Тип (квиз): '+(pl.quiz_type||'-'),'Страница: '+pl.page].concat(Object.keys(utm).map(k=>k+': '+utm[k])).join('\n');
+  const cm=['Итоги 2026 (интерактив, Журнал Заботы)','Запрос: бесплатная демонстрация','Сегмент: '+pl.segment,'Email: '+(pl.email||'-'),'МИС: '+(pl.mis||'-'),'Интересы: '+(pl.interests||'-'),'Тип (квиз): '+(pl.quiz_type||'-'),'Страница: '+pl.page].concat(Object.keys(utm).map(k=>k+': '+utm[k])).join('\n');
   if(PW.itogiSend){const ok=await new Promise(res=>PW.itogiSend({Name:pl.name||'Без имени',Phone:pl.phone||'',Comments:cm},res));if(!ok){lock.disabled=false;er.textContent='Не удалось отправить. Позвоните: 8 800 222-46-39.';return}}
   else{location.href='mailto:info@zabota.tech?subject='+encodeURIComponent('Заявка с «Итогов 2026»')+'&body='+encodeURIComponent(cm)}
   try{(PW.ym||window.ym)(53776768,'reachGoal','itogi2026_lead')}catch(_){}
