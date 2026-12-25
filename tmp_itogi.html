@@ -84,12 +84,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 #nav{position:absolute;inset:0;z-index:10;display:flex}
 #nav div{height:100%}#nav .l{width:28%}#nav .r{flex:1}
 .slide{pointer-events:none}.slide.on button,.slide.on a,.slide.on input,.slide.on .fc,.slide.on .opt,.slide.on .card{pointer-events:auto}
-#start{position:absolute;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;transition:opacity .6s}
+#start{position:absolute;inset:0;z-index:50;background:radial-gradient(60% 50% at 50% 40%,#2a120a 0,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;transition:opacity .6s}
 #start.hide{opacity:0;pointer-events:none}
 .tw{display:inline-block;animation:tw 3s infinite}@keyframes tw{50%{transform:translateY(-8px) rotate(6deg)}}
 /* onboarding */
 #start{overflow:auto;justify-content:center;align-items:stretch;text-align:left;padding:calc(env(safe-area-inset-top) + 60px) 24px 28px}
-#start .st{display:none;flex-direction:column;animation:in .7s cubic-bezier(.2,.7,.2,1) both}#start .st.on{display:flex}
+#start .st{width:100%;max-width:440px;margin:0 auto;display:none;flex-direction:column;animation:in .7s cubic-bezier(.2,.7,.2,1) both}#start .st.on{display:flex}
 .in{width:100%;height:58px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:600 18px Inter;padding:0 18px;outline:0;margin-top:18px}
 .in:focus{border-color:var(--acc)}.in::placeholder{color:#6e6e73;font-weight:500}
 .big2{display:block;width:100%;text-align:left;margin-top:12px;padding:18px 20px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;font:700 19px/1.25 Inter;transition:all .2s}
@@ -213,6 +213,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .bigfact.sm{font-size:clamp(56px,16vw,110px)}
 .bigfact{font-size:clamp(100px,32vw,170px);font-weight:900;letter-spacing:-.05em;line-height:1;margin-top:22px}
 @media(min-width:900px){.bigfact.sm{font-size:clamp(100px,11vw,190px)}.tq{font-size:clamp(40px,4.3vw,68px)}.cap{font-size:clamp(20px,1.7vw,26px);margin-top:22px}.bigfact{font-size:clamp(150px,17vw,280px)}.shot{margin-top:28px}.shot img{max-height:54vh}}
+.tiles{display:grid;gap:12px;margin-top:26px}
+.tiles div{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:24px;background:var(--card);border:1px solid var(--line);font-size:clamp(20px,5.6vw,26px);font-weight:800;letter-spacing:-.02em}
+.tiles i{font-style:normal;font-size:34px}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}.tiles div{flex-direction:column;align-items:flex-start;padding:30px 28px;font-size:clamp(22px,2.2vw,32px);min-height:180px;justify-content:space-between}.tiles i{font-size:56px}}
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head><body>
 <div id="hero">
@@ -256,7 +260,7 @@ const S={
 intro:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
  <div class="eb a" style="--i:0">${P.name?esc(P.name)+', ':''}итоги 2026</div>
  <div class="h2 tq a" style="--i:1">В этом году у многих произошли перемены. <span class="gradA">Забота — не исключение</span></div>
- <p class="cap a" style="--i:3">Что изменилось в Заботе, на рынке и в законах. Листайте вправо.</p>`},
+ <p class="cap a" style="--i:3">Расскажем, что нового в Заботе.</p>`},
 ui:{d:0,g:['#7A5CFF','#F0582A'],tag:'mock',h:()=>`
  <div class="eb a" style="--i:0">x</div>
  <div class="h2 tq a" style="--i:1">Мы переделали кабинет: у администратора появился <span class="gradA">список дел на день</span></div>
@@ -372,6 +376,21 @@ jrn:{d:0,g:['#E94B8A','#7A5CFF'],h:()=>`
  <a class="lk a" style="--i:3" target="_blank" href="${GJ}finmodel-kliniki${UTM}">🕵 Пациентов много, а где деньги<small>Финмодель клиники</small></a>
 `},
 recap:{d:0,g:['#7A5CFF','#E94B8A'],tag:'recap',scroll:1,h:()=>`<div id="recap"></div>`},
+upd:{d:0,g:['#7A5CFF','#F0582A'],tag:'mock',h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">Прежде всего мы обновили кабинет</div>
+ <picture class="shot a" style="--i:2"><source media="(max-width:899px)" srcset="https://cdn.jsdelivr.net/gh/21alboff/zabota_ball@5ee4526c2b6cb5e8434c7b0352e61e8fdf404399/itogi_today_m.jpg"><img src="https://cdn.jsdelivr.net/gh/21alboff/zabota_ball@5ee4526c2b6cb5e8434c7b0352e61e8fdf404399/itogi_today.jpg" alt="Кабинет Заботы 2.0"></picture>
+ <p class="cap a" style="--i:3">Голосовой ИИ-ассистент, задачи «На сегодня» и более удобный, понятный интерфейс.</p>`},
+tools:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">А ещё добавили <span class="gradA">новые инструменты</span></div>
+ <div class="tiles a" style="--i:2"><div><i>🎯</i>RFM-анализ</div><div><i>🎁</i>Программа лояльности</div><div><i>📞</i>Роботизированные звонки</div></div>`},
+earned:{d:0,g:['#FFB347','#E94B8A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">А что это дало клиникам? <span class="gradA">Они заработали</span></div>
+ <div class="bigfact sm gradA a" style="--i:2">8,3 млрд ₽</div>
+ <p class="cap a" style="--i:3">с января 2025 по апрель 2026. С Заботой работают 3 000+ клиник.</p>
+ <p class="src a" style="--i:4">Данные Заботы 2.0. Сумма заработанного клиниками с помощью сервиса за указанный период.</p>`},
 quiz:{d:0,g:['#7A5CFF','#F0582A'],tag:'quiz',h:()=>`<div id="quiz"></div>`},
 res:{d:0,g:['#F0582A','#FFB347'],tag:'res',h:()=>`<div id="res"></div>`},
 cta:{d:0,g:['#E94B8A','#F0582A'],tag:'cta',scroll:1,h:()=>{const nb=P.role!=='cl';return`
@@ -395,7 +414,7 @@ function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function recapInit(){const el=$('#recap');if(!el)return;
  const skip=['recap','quiz','res','cta'],items=[];
  order.forEach((id,k)=>{if(skip.includes(id)||(TH[id]&&!TH[id][1]))return;const s=slides[k],eb=s.querySelector('.eb'),h=s.querySelector('.h2');
-  const e=id==='intro'?TP[0]:(eb?eb.textContent:'').trim(),t=(h?h.textContent:'').replace(/\s+/g,' ').trim();
+  const e=TH[id]?TP[TH[id][0]-1]:(eb?eb.textContent:'').trim(),t=(h?h.textContent:'').replace(/\s+/g,' ').trim();
   const tt=id==='intro'?'Забота — не исключение':id==='nums'?'3000+ клиник и 17,35 млн сообщений пациентам':t.replace(/([.!?»])(?=[А-ЯЁA-Z])/g,'$1 ');items.push({k,e:e||'Забота 2.0',t:tt.length>62?tt.slice(0,60)+'…':tt,g:S[id].g})});
  window.__recapItems=items;
  el.innerHTML=`<div class="eb a" style="--i:0">${P.name?esc(P.name)+', вот':'Вот'} ваши итоги</div>
@@ -425,20 +444,20 @@ function recapSave(){const it=window.__recapItems||[],W=1080,H=1920,c=document.c
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='itogi-2026-zabota.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')}
 
 function plan(){
- const t=[['intro','ui','ai','funnel'],['t1','fact','money','scen'],['m3','t2','casc','safe'],['m4','t4','tx2','tx3'],['t5','stavka','proof','jrn']];
+ const t=[['t1','fact','money','scen'],['intro','upd','tools','earned'],['m3','t2','casc','safe'],['m4','t4','tx2','tx3'],['t5','stavka','proof','jrn']];
  TH={};t.forEach((g,n)=>g.forEach((id,k)=>TH[id]=[n+1,k===0]));
  return [...t.flat(),'recap','quiz','res','cta']}
 let TH={};
-const TP=['Обновление Заботы','Окупаемость','Блокировки мессенджеров','Налоги и закон','Экономика и финансы'];
+const TP=['Окупаемость','Обновление Заботы','Блокировки мессенджеров','Налоги и закон','Экономика и финансы'];
 const HK={};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const slidesEl=$('#slides'),barsEl=$('#bars');
 let order=[],slides=[],bars=[],cur=-1,t0=0,paused=false,elapsed=0,started=false;
 function build(){order=plan();slidesEl.innerHTML='';barsEl.innerHTML='';
- order.forEach(id=>{const d=document.createElement('section');d.className='slide'+(S[id].scroll?' scroll':'');d.innerHTML=S[id].h();if(TH[id]){const e=d.querySelector('.eb'),n=TH[id][0],tp=TP[n-1];if(e&&id!=='intro'){const own=e.textContent.replace(/^Тема \d · /,'').trim();e.textContent=tp}
+ order.forEach(id=>{const d=document.createElement('section');d.className='slide'+(S[id].scroll?' scroll':'');d.innerHTML=S[id].h();if(TH[id]){const e=d.querySelector('.eb'),n=TH[id][0],tp=TP[n-1];if(e){const own=e.textContent.replace(/^Тема \d · /,'').trim();e.textContent=tp}
   if(false){e.insertAdjacentHTML('afterend','<p class="hk a" style="--i:0">'+HK[id]+'</p>')}
-  d.classList.add(TH[id][1]?'th-main':'th-sup');d.dataset.th=n}slidesEl.appendChild(d);barsEl.insertAdjacentHTML('beforeend','<i><b></b></i>')});
+  d.classList.add(TH[id][1]?'th-main':'th-sup');d.dataset.th=n}if(!slidesEl.children.length){const e0=d.querySelector('.eb');if(e0)e0.textContent=(P.name?P.name+', ':'')+'итоги 2026'}slidesEl.appendChild(d);barsEl.insertAdjacentHTML('beforeend','<i><b></b></i>')});
  slides=$$('.slide');bars=$$('#bars i b')}
 function count(el){const n=parseFloat(el.dataset.n),d=+el.dataset.d||0,s=el.dataset.s||'',st=performance.now();(function f(now){const p=Math.min(1,(now-st)/1600),e=1-Math.pow(1-p,3);el.textContent=(n*e).toFixed(d).replace('.',',')+(p<1?'':s);if(p<1)requestAnimationFrame(f)})(st)}
 function go(i){if(i<0)i=0;if(i>=order.length)i=order.length-1;
@@ -564,7 +583,7 @@ $('#n1').onclick=toName;$('#n0').onclick=()=>{$('#nm').value='';toName()};
 
 
 function begin(){const m=$('#sndT').checked;$('#start').classList.add('hide');started=true;if(m)musicStart();build();
- let at=0;const tp=qs.get('topic');if(tp){const id={1:'t1',2:'m3',3:'ai',4:'m4',5:'t5'}[tp];if(id){if(!order.includes(id)){order.splice(order.length-3,0,id);build()}at=order.indexOf(id)}}
+ let at=0;const tp=qs.get('topic');if(tp){const id={1:'t1',2:'m3',3:'upd',4:'m4',5:'t5'}[tp];if(id){if(!order.includes(id)){order.splice(order.length-3,0,id);build()}at=order.indexOf(id)}}
  go(at);requestAnimationFrame(tick)}
 
 if(qs.get('role')==='nb'||qs.get('role')==='cl'){P.role=qs.get('role')}
