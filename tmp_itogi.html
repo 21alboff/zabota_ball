@@ -288,22 +288,21 @@ t1:{d:0,g:['#E94B8A','#7A5CFF'],h:()=>`
  <div class="steps a" style="--i:2"><div class="step"><b class="gradA">+16%</b><small>оборот платной стоматологии, сентябрь к сентябрю</small></div><div class="step"><b>+20%</b><small>издержки: материалы и лаборатории</small></div></div>
  <p class="cap a" style="--i:3">Рынок рос за счёт цены, а не потока пациентов: обращения всего +1,8%.</p>
  <p class="src a" style="--i:4">DentalData (сентябрь 2026), «Коммерсантъ» 16.06.2026; издержки — оценка участников рынка.</p>`},
-fact:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
+mat:{d:0,g:['#E94B8A','#F0582A'],h:()=>`
  <div class="eb a" style="--i:0">x</div>
- <div class="h2 tq a" style="--i:1">Часть денег терялась <span class="gradA">ещё до первого приёма</span></div>
- <div class="bigfact gradA a" style="--i:2">15%</div>
- <p class="cap a" style="--i:3">записавшихся не приходят на первичный приём: из 100 приходят 85.</p>
- <p class="src a" style="--i:4">Источник: <a href="https://lp.zabota.tech/patient_flow" target="_blank">исследование Заботы 2.0 и НИУ ВШЭ «Потери пациентов клиниками»</a>, более 2 млн записей.</p>`},
-money:{d:0,g:['#E94B8A','#7A5CFF'],tag:'fv',h:()=>`
+ <div class="h2 tq a" style="--i:1">Растут не только цены: <span class="gradA">материалы за два года подорожали</span></div>
+ <div class="bigfact sm gradA a" style="--i:2">30–40%</div>
+ <p class="cap a" style="--i:3">рост цен на материалы за последние два года, по оценке авторов Журнала.</p>
+ <p class="src a" style="--i:4">Источник: <a href="https://zabota.tech/guide/finmodel-kliniki?utm_source=email_bot_social&utm_medium=itogi2026&utm_campaign=itogi_2026" target="_blank">Журнал Заботы: «Пациентов много, а где деньги»</a>.</p>`},
+once:{d:0,g:['#7A5CFF','#E94B8A'],h:()=>`
  <div class="eb a" style="--i:0">x</div>
- <div class="h2 tq a" style="--i:1">А до профилактики доходят единицы: <span class="gradA">4 из 100</span></div>
- <div class="fv a" style="--i:2" id="fv"></div>
- <div class="tip" id="tip">Нажмите на этап, чтобы увидеть, где провал.</div>
- <p class="cap a" style="--i:3">≈1 млн ₽ теряет клиника с каждых 100 записей. Модельный расчёт.</p>
- <p class="src a" style="--i:4">Источник: <a href="https://lp.zabota.tech/patient_flow" target="_blank">исследование Заботы 2.0 и НИУ ВШЭ «Потери пациентов клиниками»</a>.</p>`},
+ <div class="h2 tq a" style="--i:1">А больше трети пациентов <span class="gradA">приходят только один раз</span></div>
+ <div class="bigfact sm gradA a" style="--i:2">37,5%</div>
+ <p class="cap a" style="--i:3">пациентов одной многопрофильной клиники (около 90 тыс. человек, 2023–2025 годы) обращались один раз.</p>
+ <p class="src a" style="--i:4">Источник: <a href="https://zabota.tech/guide/finmodel-kliniki?utm_source=email_bot_social&utm_medium=itogi2026&utm_campaign=itogi_2026" target="_blank">Журнал Заботы: «Пациентов много, а где деньги»</a>. Данные кейса клиники Заботы 2.0.</p>`},
 scen:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
  <div class="eb a" style="--i:0">x</div>
- <div class="h2 tq a" style="--i:1">Эти деньги можно вернуть: <span class="gradA">у каждой потери свой сценарий</span></div>
+ <div class="h2 tq a" style="--i:1">Но вернуть их можно: <span class="gradA">у каждой потери свой сценарий</span></div>
  <div class="bigfact sm gradA a" style="--i:2">21,5 млн ₽</div>
  <p class="cap a" style="--i:3">вернула одна клиника приглашением продолжить лечение: 281 пациент.</p>
  <p class="src a" style="--i:4">Результат клиники-партнёра Заботы 2.0, вебинар 16.12.2026.</p>`},
@@ -444,7 +443,7 @@ function recapSave(){const it=window.__recapItems||[],W=1080,H=1920,c=document.c
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='itogi-2026-zabota.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')}
 
 function plan(){
- const t=[['t1','fact','money','scen'],['intro','upd','tools','earned'],['m3','t2','casc','safe'],['m4','t4','tx2','tx3'],['t5','stavka','proof','jrn']];
+ const t=[['t1','mat','once','scen'],['intro','upd','tools','earned'],['m3','t2','casc','safe'],['m4','t4','tx2','tx3'],['t5','stavka','proof','jrn']];
  TH={};t.forEach((g,n)=>g.forEach((id,k)=>TH[id]=[n+1,k===0]));
  return [...t.flat(),'recap','quiz','res','cta']}
 let TH={};
