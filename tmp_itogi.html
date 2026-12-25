@@ -410,6 +410,13 @@ upd:{d:0,g:['#7A5CFF','#F0582A'],tag:'mock',h:()=>`
  <div class="h2 tq a" style="--i:1">Прежде всего мы обновили кабинет</div>
  <picture class="shot a" style="--i:2"><source media="(max-width:899px)" srcset="https://cdn.jsdelivr.net/gh/21alboff/zabota_ball@5ee4526c2b6cb5e8434c7b0352e61e8fdf404399/itogi_today_m.jpg"><img src="https://cdn.jsdelivr.net/gh/21alboff/zabota_ball@5ee4526c2b6cb5e8434c7b0352e61e8fdf404399/itogi_today.jpg" alt="Кабинет Заботы 2.0"></picture>
  <p class="cap a" style="--i:3">Голосовой ИИ-ассистент, задачи «На сегодня» и более удобный, понятный интерфейс.</p>`},
+jr:{d:0,g:['#7A5CFF','#F0582A'],h:()=>`
+ <div class="eb a" style="--i:0">x</div>
+ <div class="h2 tq a" style="--i:1">С сентября мы запустили <span class="gradA">Журнал Заботы</span></div>
+ <div class="steps a" style="--i:2"><div class="step"><b class="gradA">19</b><small>статей на сайте</small></div><div class="step"><b>5</b><small>прямых эфиров</small></div></div>
+ <p class="cap a" style="--i:3">Помогаем собственникам клиник найти путь к развитию: разбираем финансы, кадры и возврат пациентов.</p>
+ <div class="row a" style="--i:4"><a class="btn" target="_blank" href="https://zabota.tech/guide${UTM}">Журнал Заботы</a><a class="btn g" target="_blank" href="https://www.youtube.com/@zabota2.0">YouTube-канал Заботы</a></div>
+ <p class="src a" style="--i:5">Статьи посчитаны на сайте 25.12.2026: все материалы Журнала без экзаменов и видео.</p>`},
 tools:{d:0,g:['#F0582A','#E94B8A'],h:()=>`
  <div class="eb a" style="--i:0">x</div>
  <div class="h2 tq a" style="--i:1">А ещё добавили <span class="gradA">новые инструменты</span></div>
@@ -521,7 +528,7 @@ function recapSave(){const it=window.__recapItems||[],W=1080,H=1920,c=document.c
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='itogi-2026-zabota.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')}
 
 function plan(){
- const t=[['t1','mat','once','scen'],['intro','upd','tools'],['m3','wa','t2','safe'],['m4','t4','tx2','tx3'],['t5','stavka','proof','jrn']];
+ const t=[['t1','mat','once','scen'],['intro','upd','tools','jr'],['m3','wa','t2','safe'],['m4','t4','tx2','tx3'],['t5','stavka','proof','jrn']];
  TH={};t.forEach((g,n)=>g.forEach((id,k)=>TH[id]=[n+1,k===0]));
  return [...t.flat(),'recap']}
 let TH={};
