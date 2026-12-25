@@ -158,6 +158,23 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .hsub{margin:14px 0 0;font-size:16px;line-height:1.4;font-weight:500;color:#e5e5ea}
 .pz{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px;font-size:13px;line-height:1.3;color:#fff}.pz li{background:rgba(0,0,0,.18);border-radius:10px;padding:6px 10px}.pz b{font-weight:800;margin-right:6px}
 @media(min-width:900px){.pz{font-size:15px;grid-template-columns:1fr 1fr;gap:8px}.pz li{padding:9px 14px;border-radius:12px}}
+.dw{margin-top:6px}.dwh{text-align:left}.dwh .tag{display:inline-block;background:linear-gradient(90deg,#F0582A,#E94B8A);color:#fff;font:800 12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;border-radius:20px;padding:5px 12px}
+.dwh .cft{font-size:26px;font-weight:800;line-height:1.1;margin:10px 0 8px;color:#fff}.dwh p{color:rgba(255,255,255,.85);margin:0 0 6px}
+.cdn{background:linear-gradient(135deg,rgba(240,88,42,.25),rgba(122,92,255,.25));border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:12px;text-align:center}
+.cdr{display:flex;justify-content:center;gap:8px;margin:8px 0}.cdr div{min-width:64px;background:rgba(0,0,0,.35);border-radius:12px;padding:8px 6px}.cdr b{display:block;font-size:30px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1}.cdr i{font-style:normal;font-size:11px;opacity:.7;text-transform:uppercase}
+.cdl{font-size:13px;opacity:.85;color:#fff}
+.pzs{display:grid;gap:10px;margin:14px 0}.pc{display:flex;gap:12px;align-items:center;border-radius:18px;padding:10px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:flt 5s ease-in-out infinite}.pc:nth-child(2){animation-delay:-1.6s}.pc:nth-child(3){animation-delay:-3.2s}
+@keyframes flt{50%{transform:translateY(-4px)}}
+.g1{background:linear-gradient(135deg,#F0582A,#E94B8A)}.g2{background:linear-gradient(135deg,#7A5CFF,#E94B8A)}.g3{background:linear-gradient(135deg,#1FA37A,#3B82F6)}
+.pi{flex:0 0 92px;height:92px;border-radius:14px;background:rgba(0,0,0,.25) center/cover;display:flex;align-items:center;justify-content:center;font-size:42px}.pi[style] .pe{display:none}
+.pt b{display:block;font-size:18px;font-weight:800;margin-bottom:3px}.pt span{font-size:13px;line-height:1.3;opacity:.95}
+.dsc{color:#fff;font-size:16px;margin:4px 0 0}
+.stp{list-style:none;padding:0;margin:12px 0 14px;display:grid;gap:8px;counter-reset:s}.stp li{display:flex;gap:10px;align-items:center;color:#fff;font-size:14px;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px}.stp b{flex:0 0 26px;height:26px;border-radius:50%;background:#fff;color:#c93a12;display:flex;align-items:center;justify-content:center}
+@media(min-width:900px){.dwh .cft{font-size:44px}.pzs{grid-template-columns:repeat(3,1fr);gap:16px}.pc{flex-direction:column;align-items:stretch;padding:14px}.pi{flex:none;height:190px}.pt b{font-size:22px}.pt span{font-size:14px}.stp{grid-template-columns:repeat(3,1fr)}.cdr div{min-width:92px;padding:12px}.cdr b{font-size:46px}}
+@media(min-width:1000px){.dw{display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:"t f" "b f";gap:0 28px;align-items:start}#dwtop{grid-area:t}#cform{grid-area:f;position:sticky;top:12px;margin-top:0}#dwbot{grid-area:b}.pzs{grid-template-columns:repeat(3,1fr)}.pi{height:130px}.dwh .cft{font-size:36px}.cdr b{font-size:38px}}
+.dw #cform{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.pc{animation:none}}
+.cd{min-height:120px!important}
 .pr{margin-top:12px;background:rgba(0,0,0,.2);border-radius:14px;padding:10px 12px;color:#fff;font-size:13px}.prh{font-weight:700;margin-bottom:6px}.prr{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:5px 0;border-top:1px solid rgba(255,255,255,.18)}.prr b{font-size:17px;text-align:right}.prr em{grid-column:1/3;font-style:normal;opacity:.9;font-size:12px}.pr s{opacity:.75}.pr small{display:block;margin-top:6px;font-size:11px;opacity:.85;line-height:1.3}
 .cfx{margin:14px 0 0;font-size:13px;color:rgba(255,255,255,.9);font-weight:600}
 /* quiz */
@@ -522,9 +539,23 @@ function vaPlay(){const tok=++vaTok,sl=document.querySelector('.slide.on'),r=sl&
  at(e+10000,()=>vaPlay());
  T.forEach(([m,f])=>setTimeout(()=>{if(tok===vaTok&&sl.classList.contains('on'))f()},m))}
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const LATE=Date.now()>Date.UTC(2026,11,30,14,59,59);
+const DL=Date.UTC(2026,11,30,15,0,0);let LATE=Date.now()>=DL;
 const PRC='<div class="pr"><div class="prh">Тариф «Стартовый» (до 5 кресел, база до 3 000 пациентов)</div><div class="prr"><span>За полгода −20%</span><b>от 18 080 ₽/мес</b><em>всего от 108 480 ₽ вместо <s>135 600 ₽</s></em></div><div class="prr"><span>За год −30%</span><b>от 15 820 ₽/мес</b><em>всего от 189 840 ₽ вместо <s>271 200 ₽</s></em></div><small>Без скидки от <s>22 600 ₽</s> в месяц. Скидка на обслуживание, внедрение (от 168 900 ₽) в неё не входит. Предложение действует до 15 января 2027.</small></div>';
-function HDR(){return LATE?'<div class="cfh"><span class="tag">🎁 Скидка до 15 января</span><div class="cft">Скидка на обслуживание Заботы</div><p>Приём заявок на розыгрыш завершён 30 декабря. Скидка доступна всем, кто оставит заявку до 15 января 2027.</p></div>'+PRC:'<div class="cfh"><span class="tag">🎁 Розыгрыш 30 декабря в 20:00 МСК</span><div class="cft">Участвуйте и получите подарок</div><p>Заявки до 30 декабря, 18:00 по Москве. Подарок гарантирован каждому участнику.</p><ul class="pz"><li><b>1–3 место</b> бесплатное подключение программы лояльности</li><li><b>4 место</b> аудит клиники «Деньги. Деньги. Деньги.»</li><li><b>5 место</b> доступ к «ЯсноПонятно»: сервис для роста продаж комплексных планов лечения, собирает эмоциональную презентацию по плану лечения</li><li><b>Остальным</b> скидка на обслуживание, цены ниже</li></ul></div>'+PRC}
+function HDR(){return ''}
+const PZI={a:'__PZ1__',b:'__PZ2__',c:'__PZ3__'};
+function DWTOP(){const bg=k=>PZI[k]&&PZI[k].length>20?`style="background-image:url(${PZI[k]})"`:'';
+ if(LATE)return '<div class="dwh"><span class="tag">🎁 Скидка до 15 января</span><div class="cft">Розыгрыш завершён, скидка осталась</div><p>Приём заявок на розыгрыш закончился 30 декабря в 18:00 по Москве. Скидку на обслуживание можно получить до 15 января 2027.</p></div>'+PRC;
+ return '<div class="dwh"><span class="tag">🎁 Розыгрыш подарков</span><div class="cft">Подарок получит каждый участник</div><div class="cdn" id="cdn"><div class="cdl">До конца приёма заявок</div><div class="cdr"><div><b id="cdD">0</b><i>дн</i></div><div><b id="cdH">00</b><i>ч</i></div><div><b id="cdM">00</b><i>мин</i></div><div><b id="cdS">00</b><i>сек</i></div></div><div class="cdl">30 декабря, 18:00 по Москве. Розыгрыш в 20:00 МСК.</div></div></div>'+
+ '<div class="pzs"><div class="pc g1"><div class="pi" '+bg('a')+'><span class="pe">🎁</span></div><div class="pt"><b>1–3 место</b><span>Бесплатное подключение программы лояльности</span></div></div>'+
+ '<div class="pc g2"><div class="pi" '+bg('b')+'><span class="pe">💰</span></div><div class="pt"><b>4 место</b><span>Аудит клиники «Деньги. Деньги. Деньги.»</span></div></div>'+
+ '<div class="pc g3"><div class="pi" '+bg('c')+'><span class="pe">🎞️</span></div><div class="pt"><b>5 место</b><span>Доступ к сервису «ЯсноПонятно»: эмоциональные продающие презентации по плану лечения для роста продаж комплексных планов</span></div></div></div>'+
+''}
+function DWBOT(){if(LATE)return '';return '<div class="dsc"><b>Всем остальным участникам скидка на обслуживание</b></div>'+PRC+
+ '<ol class="stp"><li><b>1</b>Оставьте заявку до 30 декабря, 18:00</li><li><b>2</b>Розыгрыш 30 декабря в 20:00 МСК. Запись выбора победителей опубликуем в канале Заботы</li><li><b>3</b>Скидку используйте до 15 января 2027</li></ol>'}
+let cdT=0;
+function cdTick(){const d=DL-Date.now();if(d<=0){clearInterval(cdT);if(!LATE){LATE=true;const t=$('#dwtop'),u=$('#dwbot');if(t)t.innerHTML=DWTOP();if(u)u.innerHTML=DWBOT();formInit()}return}
+ const s=Math.floor(d/1000),q=(id,v)=>{const e=$(id);if(e)e.textContent=v},p=n=>String(n).padStart(2,'0');
+ q('#cdD',Math.floor(s/86400));q('#cdH',p(Math.floor(s%86400/3600)));q('#cdM',p(Math.floor(s%3600/60)));q('#cdS',p(s%60))}
 function recapInit(){const el=$('#recap');if(!el||el._b)return;el._b=1;
  const skip=['recap'],items=[];
  order.forEach((id,k)=>{if(skip.includes(id)||(TH[id]&&!TH[id][1]))return;const s=slides[k],eb=s.querySelector('.eb'),h=s.querySelector('.h2');
@@ -532,18 +563,17 @@ function recapInit(){const el=$('#recap');if(!el||el._b)return;el._b=1;
   const tt=id==='intro'?'Забота — не исключение':t.replace(/([.!?»])(?=[А-ЯЁA-Z])/g,'$1 ');items.push({k,e:e||'Забота 2.0',t:tt.length>90?tt.slice(0,88)+'…':tt,g:S[id].g})});
  window.__recapItems=items;
  const nm=P.name?esc(P.name)+', вот':'Вот';
- el.innerHTML=`<div class="eb a" style="--i:0">${nm} ваши итоги</div>
- <div class="carw a" style="--i:1"><div class="car" id="car">${items.map((x,n)=>`<button class="cd" data-k="${x.k}" style="--c1:${x.g[0]};--c2:${x.g[1]}"><i>${n+1}</i><small>${esc(x.e)}</small><span>${esc(x.t)}</span><em>Смотреть</em></button>`).join('')}</div><button class="cav l" id="carL" aria-label="Назад">‹</button><button class="cav r" id="carR" aria-label="Вперёд">›</button></div>
- <div class="rs a" style="--i:2"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+ el.innerHTML=`<div class="dw a" style="--i:0"><div id="dwtop">${DWTOP()}</div><div class="cf" id="cform"></div><div id="dwbot">${DWBOT()}</div></div><div class="eb a" style="--i:1">${nm} ваши итоги</div>
+ <div class="carw a" style="--i:2"><div class="car" id="car">${items.map((x,n)=>`<button class="cd" data-k="${x.k}" style="--c1:${x.g[0]};--c2:${x.g[1]}"><i>${n+1}</i><small>${esc(x.e)}</small><span>${esc(x.t)}</span><em>Смотреть</em></button>`).join('')}</div><button class="cav l" id="carL" aria-label="Назад">‹</button><button class="cav r" id="carR" aria-label="Вперёд">›</button></div>
+ <div class="rs a" style="--i:3"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
   <p>Поделитесь итогами с друзьями и коллегами или сохраните их себе.</p>
-  <div class="row" style="margin-top:0"><button class="btn" style="height:44px;font-size:14px" id="rcShare">Поделиться</button><button class="btn g" style="height:44px;font-size:14px" id="rcSave">Сохранить картинкой</button></div></div>
- <div class="cf a" style="--i:3" id="cform"></div>`;
+  <div class="row" style="margin-top:0"><button class="btn" style="height:44px;font-size:14px" id="rcShare">Поделиться</button><button class="btn g" style="height:44px;font-size:14px" id="rcSave">Сохранить картинкой</button></div></div>`;
  const car=$('#car'),stp=()=>Math.min(car.clientWidth*.8,520);
  $('#carL').onclick=()=>car.scrollBy({left:-stp(),behavior:'smooth'});$('#carR').onclick=()=>car.scrollBy({left:stp(),behavior:'smooth'});
  el.querySelectorAll('.cd').forEach(b=>b.onclick=()=>go(+b.dataset.k));
  $('#rcShare').onclick=e=>{const u=location.href.split('?')[0],t='Итоги 2026 для клиник: интерактив от Заботы 2.0';if(navigator.share)navigator.share({title:'Итоги 2026',text:t,url:u}).catch(()=>{});else{try{navigator.clipboard.writeText(t+' '+u).catch(()=>{})}catch(x){}e.target.textContent='Ссылка скопирована'}};
  $('#rcSave').onclick=()=>recapSave();
- formInit()}
+ formInit();cdTick();clearInterval(cdT);cdT=setInterval(cdTick,1000)}
 const FQ=[['Вы уже работаете с Заботой?',['Только знакомлюсь с Заботой','Уже работаем с Заботой']],
 ['Как вы узнаёте, что пациент не придёт?',['В день приёма, когда кресло пустует','Администратор обзванивает вручную','Автоматические напоминания по каскаду каналов']],
 ['Главная задача на 2027 год?',['Вложиться в рекламу','Вернуть пациентов из своей базы','Автоматизировать рутину и подключить ИИ']]];
