@@ -834,7 +834,7 @@ document.getElementById('heroGo').onclick=()=>{if(hero.classList.contains('fly')
 const ok=true;
 const hero0=document.getElementById('hero');if(!ok||!hero0)return;
 try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return}catch(e){return}
-const cv=document.createElement('canvas');cv.id='gl3d';cv.tabIndex=0;cv.setAttribute('aria-label','Новогодний шар');hero0.insertBefore(cv,hero0.firstChild);
+try{if(/[?&]lite=1/.test(String(parent.location.search)))return}catch(_){} const cv=document.createElement('canvas');cv.id='gl3d';cv.tabIndex=0;cv.setAttribute('aria-label','Новогодний шар');hero0.insertBefore(cv,hero0.firstChild);
 const THREE=await import('three');
 const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
 const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');
