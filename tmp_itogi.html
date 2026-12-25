@@ -483,12 +483,6 @@ proof:{d:0,g:['#FFB347','#F0582A'],h:()=>`
  <div class="h2 tq a" style="--i:1">А клиники, которые работали с базой, <span class="gradA">выросли</span></div>
  <div class="steps a" style="--i:2"><div class="step"><b class="gradA">+23,1%</b><small>к выручке</small></div><div class="step"><b>+10,7%</b><small>к среднему чеку</small></div></div>
  <p class="src a" style="--i:3">Медианы по клиникам Заботы 2.0, вебинар 16.12.2026.</p>`},
-jrn:{d:0,g:['#E94B8A','#7A5CFF'],h:()=>`
- <div class="eb a" style="--i:0">x</div>
- <div class="h2 tq a" style="--i:1">Хотите разобраться глубже? <span class="gradA">В Журнале есть два материала</span></div>
- <a class="lk a" style="--i:2" target="_blank" href="${GJ}antikrizis-kliniki${UTM}">🚨 Когда всё нестабильно в клинике<small>Антикризисный план в Журнале</small></a>
- <a class="lk a" style="--i:3" target="_blank" href="${GJ}finmodel-kliniki${UTM}">🕵 Пациентов много, а где деньги<small>Финмодель клиники</small></a>
-`},
 recap:{d:0,g:['#7A5CFF','#E94B8A'],tag:'recap',scroll:1,h:()=>`<div id="recap"></div>`},
 upd:{d:0,g:['#7A5CFF','#F0582A'],tag:'va',h:()=>`
  <div class="eb a" style="--i:0">x</div>
@@ -670,7 +664,7 @@ function recapSave(){const it=window.__recapItems||[],W=1080,H=1920,c=document.c
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='itogi-2026-zabota.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')}
 
 function plan(){
- const t=[['t1','vz','scen'],['intro','upd','tools','svc','jr'],['m3','usr','casc','t2','mx'],['m4','tax'],['t5','stavka','proof','jrn']];
+ const t=[['t1','vz','scen'],['intro','upd','tools','svc','jr'],['m3','usr','casc','t2','mx'],['m4','tax'],['t5','stavka','proof']];
  TH={};t.forEach((g,n)=>g.forEach((id,k)=>TH[id]=[n+1,k===0]));
  return [...t.flat(),'recap']}
 let TH={};
