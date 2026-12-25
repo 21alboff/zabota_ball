@@ -570,7 +570,7 @@ function vaPlay(){const tok=++vaTok,sl=document.querySelector('.slide.on'),r=sl&
  T.forEach(([m,f])=>setTimeout(()=>{if(tok===vaTok&&sl.classList.contains('on'))f()},m))}
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const DL=Date.UTC(2026,11,30,15,0,0);let LATE=Date.now()>=DL;
-const PRC='<div class="pr"><div class="prh">Тариф «Стартовый»: до 5 кресел, база до 3 000 пациентов</div><div class="prg"><div class="prc"><span>При оплате за полгода −20%</span><b>от 108 480 ₽</b><s>от 135 600 ₽</s></div><div class="prc"><span>При оплате за год −30%</span><b>от 189 840 ₽</b><s>от 271 200 ₽</s></div></div><div class="prc pri"><span>Плюс скидка 50% на внедрение</span><b>от 84 450 ₽</b><s>от 168 900 ₽</s></div><small>Скидки получают участники без приза при оплате обслуживания до 15 января 2027.</small></div>';
+const PRC='<div class="pr"><div class="prh">На примере тарифа «Стартовый»: до 5 кресел, база до 3 000 пациентов</div><div class="prg"><div class="prc"><span>При оплате за полгода −20%</span><b>от 108 480 ₽</b><s>от 135 600 ₽</s></div><div class="prc"><span>При оплате за год −30%</span><b>от 189 840 ₽</b><s>от 271 200 ₽</s></div></div><div class="prc pri"><span>Плюс скидка 50% на внедрение</span><b>от 84 450 ₽</b><s>от 168 900 ₽</s></div><small>Скидки получают участники без приза при оплате обслуживания до 15 января 2027.</small></div>';
 function HDR(){return ''}
 const PZI={a:'__PZ1__',b:'__PZ2__',c:'__PZ3__'};
 function DWTOP(){const bg=k=>PZI[k]&&PZI[k].length>20?`style="background-image:url(${PZI[k]})"`:'';
