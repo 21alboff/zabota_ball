@@ -570,7 +570,7 @@ function vaPlay(){const tok=++vaTok,sl=document.querySelector('.slide.on'),r=sl&
  T.forEach(([m,f])=>setTimeout(()=>{if(tok===vaTok&&sl.classList.contains('on'))f()},m))}
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const DL=Date.UTC(2026,11,30,15,0,0);let LATE=Date.now()>=DL;
-const PRC='<div class="pr"><div class="prh">На примере тарифа «Стартовый»: до 5 кресел, база до 3 000 пациентов</div><div class="prg"><div class="prc"><span>Экономия при оплате за полгода</span><b>от 27 120 ₽</b></div><div class="prc"><span>Экономия при оплате за год</span><b>от 81 360 ₽</b></div></div><div class="prc pri"><span>Плюс экономия на внедрении</span><b>от 84 450 ₽</b></div><small>Экономию получают участники без приза при оплате обслуживания до 15 января 2027.</small></div>';
+const PRC='<div class="pr"><div class="prh">На примере тарифа «Стартовый»: до 5 кресел, база до 3 000 пациентов</div><div class="prg"><div class="prc"><span>Экономия при оплате за полгода</span><b>от 27 120 ₽</b></div><div class="prc"><span>Экономия при оплате за год</span><b>от 81 360 ₽</b></div></div><div class="prc pri"><span>Плюс экономия на внедрении</span><b>от 84 450 ₽</b></div><div class="prc pri"><span>Бонус на консультацию аналитика</span><b>15 000 ₽</b></div><small>Экономия и бонусы действуют при оплате до 15 января 2027.</small></div>';
 function HDR(){return ''}
 const PZI={a:'__PZ1__',b:'__PZ2__',c:'__PZ3__'};
 function DWTOP(){const bg=k=>PZI[k]&&PZI[k].length>20?`style="background-image:url(${PZI[k]})"`:'';
